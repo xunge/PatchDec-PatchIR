@@ -4,7 +4,7 @@ from . import common
 ASSEMBLY_FIELDS=('assembly_raw_before','assembly_raw_after',
                  'assembly_normalized_before','assembly_normalized_after')
 FROZEN_FIELDS=('source_before','source_after','source_canonical_before','source_canonical_after',*ASSEMBLY_FIELDS)
-REFRESH_PROTOCOL='cached-context-refresh-v1'
+REFRESH_PROTOCOL='cached-context-refresh-v2'
 
 
 
@@ -30,6 +30,12 @@ def prepare_row(row,source_diff_mode='ast',**verification):
     patch,quality=source_diff_details(row['source_canonical_before'],row['source_canonical_after'],mode=source_diff_mode)
     common.roundtrip(patch,row['source_canonical_before'],row['source_canonical_after'])
     checked['source_canonical_diff']=patch
+    checked['canonical_changed_lines']=common.changed(patch)
+    if all('source_normalized_'+s in row for s in common.SIDES):
+        normalized,normalized_quality=source_diff_details(row['source_normalized_before'],row['source_normalized_after'],mode=source_diff_mode)
+        checked['source_normalized_diff']=normalized
+        checked['normalized_changed_lines']=common.changed(normalized)
+        quality['normalized']=normalized_quality
     checked['source_diff_quality']={'requested_mode':source_diff_mode,**quality}
     return checked
 
@@ -50,6 +56,8 @@ def regression(row,refreshed,result,prior_result=None):
             'prior_alignment_quality':prior_result.get('patchir_quality',{}),
             'alignment_quality':result.get('patchir_quality',{}),
             'source_diff_quality':refreshed['source_diff_quality'],
+            'input_observability':result.get('input_observability'),
+            'source_diff_roundtrip':True,'patchir_diff_roundtrip':bool(result.get('patchir_quality',{}).get('diff_roundtrip')),
             'assembly_unchanged':all(row[k]==refreshed[k] for k in ASSEMBLY_FIELDS)}
 
 
@@ -57,3 +65,18 @@ def refresh(args):
     from .upgrade import upgrade
     args.command='refresh'
     return upgrade(args)
+
+
+def reuse_patchir_for_source_diff(old_row,row,result,prior_config,config):
+    """Reuse only a label representation change, keeping all original IR gates."""
+    import copy
+    from .upgrade import reusable_patchir
+    for side in common.SIDES:
+        if old_row['source_canonical_'+side]!=row['source_canonical_'+side]:
+            raise ValueError('source endpoint changed; cached PatchIR cannot be reused')
+    for candidate in (old_row,row):
+        common.roundtrip(candidate['source_canonical_diff'],candidate['source_canonical_before'],candidate['source_canonical_after'])
+    # The general verifier checks the same exact source/IR/symbol identities.
+    # Only the equivalent full-context C diff encoding is allowed to differ.
+    checked=copy.deepcopy(row);checked['source_canonical_diff']=old_row['source_canonical_diff']
+    return copy.deepcopy(reusable_patchir(old_row,checked,result,prior_config,config))

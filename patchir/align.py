@@ -5,6 +5,7 @@ from functools import lru_cache
 import re
 from .match_features import use_padding_addresses
 from .control_context import ControlContext
+from .ssa_roles import freeze_origin, feedback_pairs
 
 # A lexer protects quoted strings. Actual operand classes and IDs are supplied
 # by LLVM; no assumptions about vN/rN/aN spelling are made.
@@ -393,6 +394,8 @@ def align(before, after):
         all_new=[n for b in right for n in b['instructions'] if n['name']]
         old_locals={v['ref']:v['name'] for v in old['arguments']+all_old}
         new_locals={v['ref']:v['name'] for v in af['arguments']+all_new}
+        old_definitions={n['name']:n for n in all_old}
+        old_origin=lambda name:freeze_origin(name,old_definitions,old_locals)
         def operand_conflict(a,b):
             # PHIs have edge-paired rules; calls have explicit callee anchors
             # and may legitimately edit arguments. For ordinary SSA values,
@@ -402,13 +405,13 @@ def align(before, after):
             ar,br=a['operand_refs'],b['operand_refs']
             if len(ar)!=len(br):return False
             if a['opcode'] in ('add','mul','and','or','xor') and a['opcode']==b['opcode']:
-                ax=[old_locals.get(r['text']) for r in ar if local(r)]
-                bx=[mapping.get(new_locals.get(r['text'])) for r in br if local(r)]
+                ax=[old_origin(old_locals.get(r['text'])) for r in ar if local(r)]
+                bx=[old_origin(mapping.get(new_locals.get(r['text']))) for r in br if local(r)]
                 if len(ax)==len(bx) and ax and all(ax) and all(bx):return Counter(ax)!=Counter(bx)
             for x,y in zip(ar,br):
                 if not local(x) or not local(y):continue
                 before_name=old_locals.get(x['text']);after_name=new_locals.get(y['text'])
-                if before_name is not None and after_name in mapping and mapping[after_name]!=before_name:return True
+                if before_name is not None and after_name in mapping and old_origin(mapping[after_name])!=old_origin(before_name):return True
             return False
         global_pairs=_unique_pairs([(n,old_keys[n['id']]) for n in all_old],
                                    [(n,new_keys[n['id']]) for n in all_new],lambda item:item[1])
@@ -549,6 +552,16 @@ def align(before, after):
                 evidence.append({'function':af['name'],'kind':'instruction',
                     'before':a['id'],'after':b['id'],'same_shape':True,
                     'reason':'unique exact operands anchored by matched SSA definitions; not equivalence'})
+        # Two confirmed PHI consumer/edge roles identify an edited recurrence
+        # even when one digit-producing expression has genuinely changed.
+        for x,y,score in feedback_pairs(all_old,all_new,mapping,old_refs,new_refs,
+                {b['ref']:b['name'] for b in left},{b['ref']:b['name'] for b in right}):
+            a,b=all_old[x],all_new[y]
+            if a['id'] in used_old or b['id'] in used_new or not control.nodes_compatible(a,b,pairs):continue
+            mapping[b['name']]=a['name'];used_old.add(a['id']);used_new.add(b['id'])
+            evidence.append({'function':af['name'],'kind':'instruction','before':a['id'],'after':b['id'],
+                'same_shape':shape(a)==shape(b),'feedback_support':list(score),
+                'reason':'two matched PHI feedback/exit roles and shared SSA input; changed operands retained, not equivalence'})
         # Edited integer operations can retain their result names without
         # pretending that sext/zext or overflow flags are equivalent. Restrict
         # to matched blocks and uniquely corresponding full operands/types.

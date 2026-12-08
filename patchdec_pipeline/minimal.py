@@ -81,7 +81,7 @@ def publish_minimal(db, out, provenance=None):
 
 def audit_minimal(root, verify_native=False, cache=None, opt='opt-18', objdump='llvm-objdump-18'):
     root=Path(root); manifest=json.loads((root/'manifest.json').read_text())
-    counts=Counter(); issues=[]; ids=set(); signatures=defaultdict(set)
+    counts=Counter(); issues=[]; ids=set(); signatures=defaultdict(set);endpoint_splits=defaultdict(set);patch_splits=defaultdict(set)
     evidence=None
     if verify_native:
         import sqlite3
@@ -101,6 +101,9 @@ def audit_minimal(root, verify_native=False, cache=None, opt='opt-18', objdump='
                     if any(not isinstance(v,str) or not v.strip() for v in row.values()):raise ValueError('empty training field')
                     if row['sample_id'] in ids:raise ValueError('duplicate sample_id')
                     ids.add(row['sample_id'])
+                    from .store import raw_source_endpoint_hash
+                    for side in ('before','after'):endpoint_splits[raw_source_endpoint_hash(row['source_'+side])].add(split)
+                    patch_splits[row['project'],row['patch_id']].add(split)
                     for prefix in ('source_normalized','patchir'):
                         roundtrip(row[prefix+'_diff'],row[prefix+'_before'],row[prefix+'_after'])
                         if not changed(row[prefix+'_diff']):raise ValueError('empty training patch')
@@ -128,5 +131,7 @@ def audit_minimal(root, verify_native=False, cache=None, opt='opt-18', objdump='
             issues.append({'split':split,'error':'row count mismatch'})
     if any(len(values)>1 for values in signatures.values()):
         issues.append({'error':'task input conflict or cross split'})
+    if any(len(s)>1 for s in endpoint_splits.values()):issues.append({'error':'raw source endpoint across splits'})
+    if any(len(s)>1 for s in patch_splits.values()):issues.append({'error':'patch group across splits'})
     if evidence is not None:evidence.close()
     return {'counts':dict(counts),'issues':issues,'scope':'16 fields, file hashes, diff roundtrip, task conflicts; original Clang18 ELF/IR/context reverified and ASM re-rendered' if verify_native else '16 fields, file hashes, diff roundtrip and task conflicts'}

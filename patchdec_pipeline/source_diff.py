@@ -7,7 +7,7 @@ unterminated final lines without changing source or adding EOF metadata.
 """
 from difflib import SequenceMatcher
 
-SOURCE_DIFF_VERSION = 'tree-sitter-c-structural-v2'
+SOURCE_DIFF_VERSION = 'tree-sitter-c-minimal-v3'
 
 
 def _line_diff(left, right):
@@ -127,8 +127,9 @@ def _structural(a, b, left, right, alo, ahi, blo, bhi):
         else:
             ae = aa[-1][2] if aa else ast
             be = bb[-1][2] if bb else bst
-            out.extend('-' + line for line in left[ast:ae])
-            out.extend('+' + line for line in right[bst:be])
+            # A changed child run can contain intact lines even when node
+            # counts/types differ. Preserve those using a local line candidate.
+            out.extend(_line_diff(left[ast:ae], right[bst:be]))
             ai, bi = ae, be
     out.extend(_line_diff(left[ai:ahi], right[bi:bhi]))
     return out
@@ -149,22 +150,36 @@ def source_diff_details(before, after, mode='ast'):
     if any(text and not text.endswith('\n') for text in (before, after)):
         raise ValueError('source diff requires LF-terminated nonempty inputs (no EOF marker protocol)')
     left, right = before.splitlines(keepends=True), after.splitlines(keepends=True)
-    details = {'requested_mode': mode, 'effective_mode': mode, 'version': SOURCE_DIFF_VERSION,
-               'fallback_reason': None}
-    if mode == 'ast':
-        try:
-            a, b = _parse(before), _parse(after)
-        except (ImportError, ValueError, UnicodeError) as exc:
-            details.update(effective_mode='line', fallback_reason=str(exc))
-        else:
-            patch = ''.join(_structural(a, b, left, right, 0, len(left), 0, len(right)))
-            if _roundtrips(patch, before, after):
-                return patch, details
-            details.update(effective_mode='line', fallback_reason='structural diff roundtrip failed')
-    patch = ''.join(_line_diff(left, right))
-    if not _roundtrips(patch, before, after):
+    line_patch = ''.join(_line_diff(left, right))
+    if not _roundtrips(line_patch, before, after):
         raise ValueError('source diff cannot represent these line boundaries losslessly')
-    return patch, details
+    changed = lambda patch: sum(record[0] in '+-' for record in patch.splitlines(keepends=True))
+    line_count = changed(line_patch)
+    details = {'requested_mode': mode, 'effective_mode': 'line', 'version': SOURCE_DIFF_VERSION,
+               'fallback_reason': None, 'line_candidate_changed_lines': line_count,
+               'ast_candidate_changed_lines': None, 'selected_changed_lines': line_count,
+               'selection_reason': 'explicit_line_mode'}
+    if mode == 'line':
+        return line_patch, details
+    try:
+        a, b = _parse(before), _parse(after)
+    except (ImportError, ValueError, UnicodeError) as exc:
+        details.update(fallback_reason=str(exc), selection_reason='ast_unavailable')
+        return line_patch, details
+    ast_patch = ''.join(_structural(a, b, left, right, 0, len(left), 0, len(right)))
+    if not _roundtrips(ast_patch, before, after):
+        details.update(fallback_reason='structural diff roundtrip failed',
+                       selection_reason='ast_roundtrip_failed')
+        return line_patch, details
+    ast_count = changed(ast_patch)
+    details['ast_candidate_changed_lines'] = ast_count
+    if ast_count <= line_count:
+        details.update(effective_mode='ast', selected_changed_lines=ast_count,
+                       selection_reason='ast_fewer_changed_lines' if ast_count < line_count
+                       else 'ast_tie_structural_disambiguation')
+        return ast_patch, details
+    details['selection_reason'] = 'line_fewer_changed_lines'
+    return line_patch, details
 
 
 def source_diff(before, after, mode='ast'):

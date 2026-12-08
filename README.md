@@ -1,5 +1,7 @@
 # PatchDec–PatchIR 1.1
 
+最新修复：[33条真实样本最小源码 Diff 与任务质量指南](docs/quality33-update.md)。C Diff **235→137**，源码/汇编文本和16字段不变；支持按受影响函数刷新PatchIR、任务级可选去重及源码端点关联划分。[逐样本回归报告](docs/reports/quality33-report.md)。
+
 新增：[上下文匹配、AST 源码 Diff 与无编译缓存刷新](docs/context-matching.md)。保留当前汇编及16字段，改进重复内联块/PHI身份；使用 `upgrade_dataset.py refresh` 强制更新 PatchIR，避免复用旧匹配结果。实际回归见 [匹配改进验证报告](docs/context-matching-validation.md)。
 
 当前入口：**[1.1 完整操作指南](docs/batched-generation-v11.md)**，包括简洁 Intel 汇编、真实 ELF 常量、旧产物升级、并行/恢复/重试及审计。**[验证报告与修改清单](docs/v1.1-validation.md)**。以下早期 1.0 说明包含 Clang 14 历史迁移示例，不适用于新的 Clang 18 数据生成。

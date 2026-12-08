@@ -120,6 +120,9 @@ def augment(row,cfg):
                 report['audit_directory']=str(dest)
             finally:
                 if stage.exists():shutil.rmtree(stage)
-        return {'patchir_before':x,'patchir_after':y,'patchir_diff':patch,
+        result={'patchir_before':x,'patchir_after':y,'patchir_diff':patch,
                 'patchir_native_before':native_a,'patchir_native_after':native_b,'patchir_native_diff':native_patch,
                 'patchir_symbol_mapping':mapping,'patchir_quality':report}
+        from .visibility import visibility
+        result['input_observability']=visibility(row,result)
+        return result

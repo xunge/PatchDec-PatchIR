@@ -5,7 +5,38 @@ from pathlib import Path
 from .common import digest, dump, pair_id, validate_row, file_sha, input_files
 from .progress import emit
 
-SCHEMA='pipeline-v2'
+SCHEMA='pipeline-v3-endpoint-components'
+
+def raw_source_endpoint_hash(source):
+    """Hash exact raw source bytes; never append function names or metadata."""
+    import hashlib
+    return hashlib.sha256(source.encode('utf-8')).hexdigest()
+
+
+def build_endpoint_components(db):
+    """Union patch IDs and raw endpoints transitively, preserving explicit splits."""
+    parent={}; links={}
+    def find(x):
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]];x=parent[x]
+        return x
+    for sid,patch,a,b in db.execute('SELECT sid,commit_group,source_a,source_b FROM rows ORDER BY sid'):
+        parent[sid]=sid
+        for key in [('patch',patch),('endpoint',a),('endpoint',b)]:
+            if key in links:
+                x,y=find(sid),find(links[key]);parent[max(x,y)]=min(x,y)
+            else:links[key]=sid
+    groups={}
+    for sid in parent:groups.setdefault(find(sid),[]).append(sid)
+    db.execute('CREATE TABLE endpoint_components(sid TEXT PRIMARY KEY,component TEXT NOT NULL)')
+    db.execute('CREATE INDEX endpoint_component_lookup ON endpoint_components(component)')
+    for members in groups.values():
+        component=digest(sorted(members))
+        db.executemany('INSERT INTO endpoint_components VALUES(?,?)',[(sid,component) for sid in members])
+    db.execute("""INSERT OR IGNORE INTO blocks SELECT sid,'raw_source_component_cross_split' FROM endpoint_components
+        WHERE component IN (SELECT component FROM endpoint_components JOIN rows USING(sid)
+        GROUP BY component HAVING COUNT(DISTINCT split)>1)""")
+
 
 def discard_empty_index(path):
     """Restart an uncommitted index only; caller must own this cache exclusively."""
@@ -78,7 +109,7 @@ def create(path,roots,config,resume=False,limit_per_project_opt=0):
                     try:validate_row(r,split);error=None
                     except (KeyError,ValueError,TypeError) as e:error=str(e);invalid+=1
                     project=r['project'];opt=r['optimization']
-                    pa,pb=(digest(r['source_'+s].strip()) for s in ('before','after'))
+                    pa,pb=(raw_source_endpoint_hash(r['source_'+s]) for s in ('before','after'))
                     inp=digest([r['assembly_normalized_before'],r['assembly_normalized_after']]);lab=digest(r['source_canonical_diff'])
                     db.execute('INSERT INTO rows(sid,split,project,opt,pair,commit_group,source_a,source_b,asm_hash,label_hash,payload) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
                                (sid,split,project,opt,pair_id(r),digest([project,r['patch_id']]),pa,pb,inp,lab,payload))
@@ -95,6 +126,7 @@ def create(path,roots,config,resume=False,limit_per_project_opt=0):
                          (SELECT {column} FROM rows GROUP BY {column} HAVING {condition})''',(reason,))
         db.execute('''INSERT OR IGNORE INTO blocks SELECT sid,'raw_source_endpoint_cross_split' FROM endpoints
                       WHERE endpoint IN (SELECT endpoint FROM endpoints GROUP BY endpoint HAVING COUNT(DISTINCT split)>1)''')
+        build_endpoint_components(db)
         db.execute("UPDATE rows SET selected=0,status='blocked' WHERE sid IN (SELECT sid FROM blocks)")
         if limit_per_project_opt:
             # Pilot only; deterministic by sample_id within project/optimization.
@@ -113,7 +145,13 @@ def report(db):
     statuses=dict(db.execute('SELECT status,COUNT(*) FROM rows GROUP BY status'))
     groups=[dict(zip(('project','optimization','split','status','rows','pairs'),r)) for r in db.execute(
         'SELECT project,opt,split,status,COUNT(*),COUNT(DISTINCT pair) FROM rows GROUP BY project,opt,split,status')]
-    return {'statuses':statuses,'global_blocks':dict(db.execute('SELECT reason,COUNT(*) FROM blocks GROUP BY reason')),
+    components=[]
+    for component, in db.execute('SELECT DISTINCT component FROM endpoint_components ORDER BY component'):
+        members=list(db.execute('SELECT sid,split FROM endpoint_components JOIN rows USING(sid) WHERE component=? ORDER BY sid',(component,)))
+        splits=sorted({r[1] for r in members})
+        components.append({'component':component,'members':[r[0] for r in members],'splits':splits,'quarantined':len(splits)>1})
+    return {'schema':SCHEMA,'endpoint_components':{'components':len(components),
+            'mixed_split_components':sum(g['quarantined'] for g in components),'groups':components},'statuses':statuses,'global_blocks':dict(db.execute('SELECT reason,COUNT(*) FROM blocks GROUP BY reason')),
             'unique_input_pairs':db.execute('SELECT COUNT(DISTINCT pair) FROM rows').fetchone()[0],
             'duplicate_rows':int(db.execute("SELECT value FROM meta WHERE key='duplicates'").fetchone()[0]),
             'distribution':groups}

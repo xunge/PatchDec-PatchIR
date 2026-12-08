@@ -142,3 +142,61 @@ def test_nested_insertion_into_empty_else_body():
     patch = source_diff(before, after)
     assert ''.join('+'+line for line in inserted.splitlines(keepends=True)) in patch
     assert patch.endswith(' }\n }\n')
+
+
+def test_actual33_minimal_candidates_and_lossless_roundtrip():
+    import json
+    from pathlib import Path
+    path = Path('/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_072647/train.jsonl')
+    if not path.exists():
+        pytest.skip('actual33 source fixture unavailable')
+    total = 0
+    for row in map(json.loads, path.read_text().splitlines()):
+        before, after = row['source_normalized_before'], row['source_normalized_after']
+        patch, details = source_diff_details(before, after)
+        line = source_diff(before, after, mode='line')
+        cost = lambda value: sum(record.startswith(('+', '-')) for record in value.splitlines())
+        assert cost(patch) <= cost(line), row['sample_id']
+        assert details['line_candidate_changed_lines'] == cost(line)
+        assert details['selection_reason']
+        assert reconstruct(patch, 'before') == before
+        assert reconstruct(patch, 'after') == after
+        total += cost(patch)
+    assert total <= 137
+
+
+def test_line_mode_bypasses_parser(monkeypatch):
+    import patchdec_pipeline.source_diff as module
+    def fail(*args):
+        raise AssertionError('explicit line mode must not parse')
+    monkeypatch.setattr(module, '_parse', fail)
+    patch, details = source_diff_details('int x;\n', 'int y;\n', mode='line')
+    assert details['ast_candidate_changed_lines'] is None
+    assert details['selection_reason'] == 'explicit_line_mode'
+
+
+def test_changed_child_ranges_preserve_unchanged_lines():
+    from patchdec_pipeline.source_diff import _parse, _structural
+    before = 'int f() {\n  a();\n  b();\n  c();\n}\n'
+    after = 'int f() {\n  a();\n  if (x) b();\n  extra();\n  c();\n}\n'
+    patch = ''.join(_structural(_parse(before), _parse(after), before.splitlines(True), after.splitlines(True), 0, 5, 0, 6))
+    assert '   a();\n' in patch
+    assert '   c();\n' in patch
+    assert sum(line.startswith(('+', '-')) for line in patch.splitlines()) == 3
+
+
+@pytest.mark.parametrize('ast_records,expected_mode,reason', [
+    (['-int x;\n', '+int y;\n', ' int z;\n'], 'ast', 'ast_tie_structural_disambiguation'),
+    (['-int x;\n', '-int z;\n', '+int y;\n', '+int z;\n'], 'line', 'line_fewer_changed_lines'),
+])
+def test_validated_candidate_cost_and_ast_tie(monkeypatch, ast_records, expected_mode, reason):
+    import patchdec_pipeline.source_diff as module
+    monkeypatch.setattr(module, '_structural', lambda *args: ast_records)
+    before, after = 'int x;\nint z;\n', 'int y;\nint z;\n'
+    patch, details = source_diff_details(before, after)
+    assert details['effective_mode'] == expected_mode
+    assert details['selection_reason'] == reason
+    assert details['line_candidate_changed_lines'] == 2
+    assert details['ast_candidate_changed_lines'] == (2 if expected_mode == 'ast' else 4)
+    assert reconstruct(patch, 'before') == before
+    assert reconstruct(patch, 'after') == after

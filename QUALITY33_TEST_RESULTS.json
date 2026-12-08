@@ -1,0 +1,54 @@
+{
+  "samples": 33,
+  "patch_ids": 10,
+  "target_functions": 9,
+  "optimizations": {
+    "O0": 10,
+    "O1": 9,
+    "O3": 7,
+    "O2": 7
+  },
+  "totals": {
+    "raw_source_changed_lines": 157,
+    "c_diff_old": 235,
+    "c_diff_new": 137,
+    "c_line_baseline": 137,
+    "patchir_diff_old": 661,
+    "patchir_diff_new": 645
+  },
+  "unique_asm_inputs": 28,
+  "unique_patchir_inputs_before": 27,
+  "unique_patchir_inputs_after": 27,
+  "raw_endpoint_cross_split": 0,
+  "patch_cross_split": 0,
+  "visibility_categories": {
+    "asm_visible_patchir_visible": 33
+  },
+  "source_assignments_with_reduced_null_store_delta": [
+    "47ab66b2979eade1dce56baa449f8f05efaf402bfd280e9dbeebbd996e1a6361",
+    "5ad49f17d13bf3fe2e837741419ca84b372f3cbde466c58e764cf26a3100a9d1"
+  ],
+  "all_bidirectional_roundtrips": true,
+  "all_source_assembly_unchanged": true,
+  "scope": "Verifier and matched identity are not semantic equivalence; null-store deltas are aggregate evidence, no statement-level attribution; native artifacts verified by refresh/audit, cached eligible PIR reused where permitted",
+  "tests": {
+    "passed": 257,
+    "subtests_passed": 77,
+    "skipped": 0
+  },
+  "patchir_processing": {
+    "reused": 29,
+    "recomputed": 5,
+    "failed": 0,
+    "published": 33
+  },
+  "native_audit": {
+    "counts": {
+      "train": 33,
+      "binary_samples_reverified": 33
+    },
+    "issues": [],
+    "scope": "16 fields, file hashes, diff roundtrip, task conflicts; original Clang18 ELF/IR/context reverified and ASM re-rendered"
+  },
+  "full_history_compilation": false
+}

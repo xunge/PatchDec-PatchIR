@@ -1,0 +1,2049 @@
+{
+  "samples": 33,
+  "patch_ids": 10,
+  "target_functions": 9,
+  "optimizations": {
+    "O0": 10,
+    "O1": 9,
+    "O3": 7,
+    "O2": 7
+  },
+  "totals": {
+    "raw_source_changed_lines": 157,
+    "c_diff_old": 235,
+    "c_diff_new": 137,
+    "c_line_baseline": 137,
+    "patchir_diff_old": 661,
+    "patchir_diff_new": 645
+  },
+  "unique_asm_inputs": 28,
+  "unique_patchir_inputs_before": 27,
+  "unique_patchir_inputs_after": 27,
+  "raw_endpoint_cross_split": 0,
+  "patch_cross_split": 0,
+  "visibility_categories": {
+    "asm_visible_patchir_visible": 33
+  },
+  "source_assignments_with_reduced_null_store_delta": [
+    "47ab66b2979eade1dce56baa449f8f05efaf402bfd280e9dbeebbd996e1a6361",
+    "5ad49f17d13bf3fe2e837741419ca84b372f3cbde466c58e764cf26a3100a9d1"
+  ],
+  "all_bidirectional_roundtrips": true,
+  "all_source_assembly_unchanged": true,
+  "cases": [
+    {
+      "sample_id": "14bcb3f45c9d445a02311812f6f55eafb5c6699d01d587ecc039d9e9889e6303",
+      "function": "cJSON_Delete",
+      "optimization": "O0",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 6,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 4,
+      "patchir_diff_new": 4,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 6,
+        "effective_mode": "line",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 6,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "line_fewer_changed_lines",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 2,
+        "compiler_ir_null_stores": {
+          "after": 3,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 2,
+        "patchir_null_stores": {
+          "after": 2,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 2,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9428571428571428
+    },
+    {
+      "sample_id": "214ab1aa5d48be2751feca8bee4cf4fd7f7aff674307f7dfe073f2fe423aef34",
+      "function": "cJSON_Duplicate_rec",
+      "optimization": "O1",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 13,
+      "patchir_diff_new": 13,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.967741935483871
+    },
+    {
+      "sample_id": "23194987ac7f60164d47f12284c8f5f1512192ae1e29c691382ef9af325b2d9d",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O0",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 10,
+      "patchir_diff_new": 10,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 3,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 3,
+          "requested_mode": "ast",
+          "selected_changed_lines": 3,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 3,
+          "before": 3
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 2,
+          "before": 2
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.8181818181818181
+    },
+    {
+      "sample_id": "231c968bc53127ce52f803c5ba93ca3ab58f421539e637c60702fe80ed44afc7",
+      "function": "decode_array_index_from_pointer",
+      "optimization": "O3",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 29,
+      "patchir_diff_new": 21,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9
+    },
+    {
+      "sample_id": "3174d45241f65759d336017bd1e204b31e3c2ac8977a620fb0d06abcdfe09886",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O1",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 26,
+      "patchir_diff_new": 26,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 3,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 3,
+          "requested_mode": "ast",
+          "selected_changed_lines": 3,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.75
+    },
+    {
+      "sample_id": "38a72aec3f8b4bc6c9b1f5779a60dd866f6f2456303ec5b728f8e17698befd31",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O0",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 4,
+      "c_diff_new": 4,
+      "c_line_baseline": 4,
+      "patchir_diff_old": 10,
+      "patchir_diff_new": 10,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 4,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 4,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 4,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 3,
+          "before": 3
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 2,
+          "before": 2
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9393939393939394
+    },
+    {
+      "sample_id": "47ab66b2979eade1dce56baa449f8f05efaf402bfd280e9dbeebbd996e1a6361",
+      "function": "print",
+      "optimization": "O0",
+      "raw_source_changed_lines": 3,
+      "c_diff_old": 9,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 2,
+      "patchir_diff_new": 2,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 9,
+        "effective_mode": "line",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 9,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 3,
+          "requested_mode": "ast",
+          "selected_changed_lines": 3,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "line_fewer_changed_lines",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 3,
+        "compiler_ir_null_stores": {
+          "after": 6,
+          "before": 3
+        },
+        "ir_pipeline_null_store_delta_reduction": 1,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 2,
+        "patchir_null_stores": {
+          "after": 3,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 3,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "493e4ec8b72e5563998ca985d7e27f275829d47f4125db2b642968ddeb57a234",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O3",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 41,
+      "patchir_diff_new": 41,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 3,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 3,
+          "requested_mode": "ast",
+          "selected_changed_lines": 3,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.625
+    },
+    {
+      "sample_id": "49612347f1a595d346299d4a34c561300432786a42769773e1d135bcc5976d8a",
+      "function": "parse_object",
+      "optimization": "O3",
+      "raw_source_changed_lines": 5,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 14,
+      "patchir_diff_new": 14,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "4f6e27a8f762c28b13757ce95706642f4b1f250d3513039afa10bd28432d1f5c",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O2",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 41,
+      "patchir_diff_new": 41,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 3,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 3,
+          "requested_mode": "ast",
+          "selected_changed_lines": 3,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.625
+    },
+    {
+      "sample_id": "50986bea7c142bb47767c37a1e242beb79c44d6889ace8bdbc6c89b6e7e5cbe4",
+      "function": "cJSON_Duplicate_rec",
+      "optimization": "O2",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 11,
+      "patchir_diff_new": 11,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9666666666666667
+    },
+    {
+      "sample_id": "540a3b42981a24e773bc1fab8babdebfd39950de4b776298aa4b34379854e4ed",
+      "function": "parse_object",
+      "optimization": "O1",
+      "raw_source_changed_lines": 5,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 53,
+      "patchir_diff_new": 53,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9919354838709677
+    },
+    {
+      "sample_id": "5ad49f17d13bf3fe2e837741419ca84b372f3cbde466c58e764cf26a3100a9d1",
+      "function": "cJSON_SetValuestring",
+      "optimization": "O0",
+      "raw_source_changed_lines": 13,
+      "c_diff_old": 15,
+      "c_diff_new": 9,
+      "c_line_baseline": 9,
+      "patchir_diff_old": 14,
+      "patchir_diff_new": 14,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 9,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 9,
+        "normalized": {
+          "ast_candidate_changed_lines": 14,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 12,
+          "requested_mode": "ast",
+          "selected_changed_lines": 12,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 9,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 1,
+        "compiler_ir_null_stores": {
+          "after": 5,
+          "before": 4
+        },
+        "ir_pipeline_null_store_delta_reduction": 1,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.7948717948717949
+    },
+    {
+      "sample_id": "5ae894a67fd30633087bdf3314e2c5864fdc1420651f548a467b207cadf09f50",
+      "function": "cJSON_Delete",
+      "optimization": "O2",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 6,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 8,
+      "patchir_diff_new": 8,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 6,
+        "effective_mode": "line",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 6,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "line_fewer_changed_lines",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 2,
+        "compiler_ir_null_stores": {
+          "after": 2,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 2,
+        "patchir_null_stores": {
+          "after": 2,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 2,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "5bea246d81134129bfd0f34877803c9effb14ca79fbfcc47455f7382b5dd9cad",
+      "function": "decode_array_index_from_pointer",
+      "optimization": "O0",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 3,
+      "patchir_diff_new": 3,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9736842105263158
+    },
+    {
+      "sample_id": "623fd6e5ec84669941e1517122e6bea892b6d91d69b18df43cb9962ed8690d41",
+      "function": "cJSON_Duplicate_rec",
+      "optimization": "O0",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 21,
+      "patchir_diff_new": 21,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 5,
+          "before": 5
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9375
+    },
+    {
+      "sample_id": "6f3448740ada2a4a59501edf567e327f19838577e4168d3456b28b1006c627d3",
+      "function": "cJSON_Duplicate_rec",
+      "optimization": "O3",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 11,
+      "patchir_diff_new": 11,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9666666666666667
+    },
+    {
+      "sample_id": "71a11ed1062b2d1f632b77af690dd8d235235885901384cb86e1aa4ba9745e49",
+      "function": "parse_number",
+      "optimization": "O0",
+      "raw_source_changed_lines": 37,
+      "c_diff_old": 75,
+      "c_diff_new": 29,
+      "c_line_baseline": 29,
+      "patchir_diff_old": 120,
+      "patchir_diff_new": 120,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 29,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 29,
+        "normalized": {
+          "ast_candidate_changed_lines": 37,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 35,
+          "requested_mode": "ast",
+          "selected_changed_lines": 35,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 29,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.5774647887323944
+    },
+    {
+      "sample_id": "8cb131226b263e07f45d052a887c5c3314c9bde627e3f7092a196478f8fd3bfd",
+      "function": "cJSON_SetValuestring",
+      "optimization": "O1",
+      "raw_source_changed_lines": 13,
+      "c_diff_old": 15,
+      "c_diff_new": 9,
+      "c_line_baseline": 9,
+      "patchir_diff_old": 9,
+      "patchir_diff_new": 9,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 9,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 9,
+        "normalized": {
+          "ast_candidate_changed_lines": 14,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 12,
+          "requested_mode": "ast",
+          "selected_changed_lines": 12,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 9,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.8275862068965517
+    },
+    {
+      "sample_id": "8f0032d0e9736a6b0f604ecc1e8e39be37dd982c1f26e1f18b4b8db27ae8b17e",
+      "function": "cJSON_SetValuestring",
+      "optimization": "O2",
+      "raw_source_changed_lines": 13,
+      "c_diff_old": 15,
+      "c_diff_new": 9,
+      "c_line_baseline": 9,
+      "patchir_diff_old": 9,
+      "patchir_diff_new": 9,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 9,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 9,
+        "normalized": {
+          "ast_candidate_changed_lines": 14,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 12,
+          "requested_mode": "ast",
+          "selected_changed_lines": 12,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 9,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.8148148148148149
+    },
+    {
+      "sample_id": "998f8435aca3040477fd3706e4ed763e9db063d5f21835ec49b23fd489f4266e",
+      "function": "cJSON_PrintBuffered",
+      "optimization": "O1",
+      "raw_source_changed_lines": 1,
+      "c_diff_old": 1,
+      "c_diff_new": 1,
+      "c_line_baseline": 1,
+      "patchir_diff_old": 1,
+      "patchir_diff_new": 1,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 1,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 1,
+        "normalized": {
+          "ast_candidate_changed_lines": 1,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 1,
+          "requested_mode": "ast",
+          "selected_changed_lines": 1,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 1,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 1,
+        "compiler_ir_null_stores": {
+          "after": 1,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 1,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 1,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "a1218c8b022e22e0ecbafa1928797b36828c071dbe2bd02ae808a7b4dba63a4b",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O2",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 4,
+      "c_diff_new": 4,
+      "c_line_baseline": 4,
+      "patchir_diff_old": 37,
+      "patchir_diff_new": 37,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 4,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 4,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 4,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.7222222222222222
+    },
+    {
+      "sample_id": "a8563c1208ddd2397b446461a08863dcb6feaa5f2527a793c8503c279b0712fb",
+      "function": "cJSON_PrintBuffered",
+      "optimization": "O0",
+      "raw_source_changed_lines": 1,
+      "c_diff_old": 1,
+      "c_diff_new": 1,
+      "c_line_baseline": 1,
+      "patchir_diff_old": 1,
+      "patchir_diff_new": 1,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 1,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 1,
+        "normalized": {
+          "ast_candidate_changed_lines": 1,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 1,
+          "requested_mode": "ast",
+          "selected_changed_lines": 1,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 1,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 1,
+        "compiler_ir_null_stores": {
+          "after": 4,
+          "before": 3
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 1,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 1,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "b233d5368922fb4267d8615bbede5f11917a92c6606cb268355f7365027f10ea",
+      "function": "parse_object",
+      "optimization": "O0",
+      "raw_source_changed_lines": 5,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 21,
+      "patchir_diff_new": 21,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 3,
+          "before": 3
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9407407407407408
+    },
+    {
+      "sample_id": "b2f6da1c92e5c2eae93620b7ea4546ce6f44bfdc9857177d1993eecc7731bf5c",
+      "function": "cJSON_Delete",
+      "optimization": "O1",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 6,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 8,
+      "patchir_diff_new": 8,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 6,
+        "effective_mode": "line",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 6,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "line_fewer_changed_lines",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 2,
+        "compiler_ir_null_stores": {
+          "after": 2,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 2,
+        "patchir_null_stores": {
+          "after": 2,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 2,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "b311c971ebe48e9f55f7822843025947b180e20accf926c1ebbff25128e42e51",
+      "function": "cJSON_Delete",
+      "optimization": "O3",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 6,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 8,
+      "patchir_diff_new": 8,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 6,
+        "effective_mode": "line",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 6,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "line_fewer_changed_lines",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 2,
+        "compiler_ir_null_stores": {
+          "after": 2,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 2,
+        "patchir_null_stores": {
+          "after": 2,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 2,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "b323ed626e18804f1b3d8eea0287c2637ed256a8498c6da7187f2a78397e3fec",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O1",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 4,
+      "c_diff_new": 4,
+      "c_line_baseline": 4,
+      "patchir_diff_old": 30,
+      "patchir_diff_new": 30,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 4,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 4,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 4,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.65
+    },
+    {
+      "sample_id": "bc54dc174eaa1570f161a57e96f7b2354df965576d56f1ec68626b39bd0aced5",
+      "function": "cJSON_SetValuestring",
+      "optimization": "O3",
+      "raw_source_changed_lines": 13,
+      "c_diff_old": 15,
+      "c_diff_new": 9,
+      "c_line_baseline": 9,
+      "patchir_diff_old": 9,
+      "patchir_diff_new": 9,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 9,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 9,
+        "normalized": {
+          "ast_candidate_changed_lines": 14,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 12,
+          "requested_mode": "ast",
+          "selected_changed_lines": 12,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 9,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.8148148148148149
+    },
+    {
+      "sample_id": "cd746fd908346a6b806a97aae0955465c4b0135a3315d9ff2dd47a077d93af2b",
+      "function": "decode_array_index_from_pointer",
+      "optimization": "O2",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 16,
+      "patchir_diff_new": 12,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9
+    },
+    {
+      "sample_id": "d87d9e94d4d38b94128d972c48f77272cfd2ae0738334e2033c49b2ff1b76134",
+      "function": "print",
+      "optimization": "O1",
+      "raw_source_changed_lines": 3,
+      "c_diff_old": 9,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 6,
+      "patchir_diff_new": 6,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 9,
+        "effective_mode": "line",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 9,
+          "effective_mode": "line",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 3,
+          "requested_mode": "ast",
+          "selected_changed_lines": 3,
+          "selection_reason": "line_fewer_changed_lines",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "line_fewer_changed_lines",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 1,
+        "compiler_ir_null_stores": {
+          "after": 2,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 1,
+        "patchir_null_stores": {
+          "after": 2,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 3,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.9767441860465116
+    },
+    {
+      "sample_id": "d8fa0eae5c159c585bec25ce3406cf687c7b7b56357b0c997f46c652cedd3554",
+      "function": "parse_object",
+      "optimization": "O2",
+      "raw_source_changed_lines": 5,
+      "c_diff_old": 3,
+      "c_diff_new": 3,
+      "c_line_baseline": 3,
+      "patchir_diff_old": 14,
+      "patchir_diff_new": 14,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 3,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 3,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 3,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 1,
+          "before": 1
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 1.0
+    },
+    {
+      "sample_id": "e528554c41dc0b762251d02c1e222ffd4e0f39908e084d6a031384af10eb3232",
+      "function": "decode_array_index_from_pointer",
+      "optimization": "O1",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 2,
+      "c_diff_new": 2,
+      "c_line_baseline": 2,
+      "patchir_diff_old": 24,
+      "patchir_diff_new": 20,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 2,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 2,
+        "normalized": {
+          "ast_candidate_changed_lines": 2,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 2,
+          "requested_mode": "ast",
+          "selected_changed_lines": 2,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 2,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.8095238095238095
+    },
+    {
+      "sample_id": "feaf738dda392d3c60ef12184b21edf14da1d663ec3f5fb170622c375a9f9582",
+      "function": "cJSON_DetachItemViaPointer",
+      "optimization": "O3",
+      "raw_source_changed_lines": 2,
+      "c_diff_old": 4,
+      "c_diff_new": 4,
+      "c_line_baseline": 4,
+      "patchir_diff_old": 37,
+      "patchir_diff_new": 37,
+      "source_roundtrip": true,
+      "patchir_roundtrip": true,
+      "source_and_assembly_unchanged": true,
+      "original_modules_verified": true,
+      "native_full_modules_verified": true,
+      "source_diff_quality": {
+        "ast_candidate_changed_lines": 4,
+        "effective_mode": "ast",
+        "fallback_reason": null,
+        "line_candidate_changed_lines": 4,
+        "normalized": {
+          "ast_candidate_changed_lines": 4,
+          "effective_mode": "ast",
+          "fallback_reason": null,
+          "line_candidate_changed_lines": 4,
+          "requested_mode": "ast",
+          "selected_changed_lines": 4,
+          "selection_reason": "ast_tie_structural_disambiguation",
+          "version": "tree-sitter-c-minimal-v3"
+        },
+        "requested_mode": "ast",
+        "selected_changed_lines": 4,
+        "selection_reason": "ast_tie_structural_disambiguation",
+        "version": "tree-sitter-c-minimal-v3"
+      },
+      "input_observability": {
+        "assembly_input_changed": true,
+        "category": "asm_visible_patchir_visible",
+        "compiler_ir_null_store_delta": 0,
+        "compiler_ir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "ir_pipeline_null_store_delta_reduction": 0,
+        "patchir_input_changed": true,
+        "patchir_null_store_delta": 0,
+        "patchir_null_stores": {
+          "after": 0,
+          "before": 0
+        },
+        "protocol": "observability-counts-v1",
+        "scope": "exact model text differences and aggregate null-store counts; no semantic equivalence or source-to-machine attribution",
+        "source_changed": true,
+        "source_changes_without_patchir_text_change": false,
+        "source_null_assignment_candidates_added": 0,
+        "source_null_assignment_candidates_removed": 0,
+        "source_parse_error": null,
+        "statement_level_attribution": "not_proven"
+      },
+      "ssa_identity_retention_rate": 0.7222222222222222
+    }
+  ],
+  "scope": "Verifier and matched identity are not semantic equivalence; null-store deltas are aggregate evidence, no statement-level attribution; native artifacts verified by refresh/audit, cached eligible PIR reused where permitted"
+}

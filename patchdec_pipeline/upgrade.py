@@ -127,7 +127,7 @@ def _upgrade_locked(a):
     refreshing=getattr(a,'command','upgrade')=='refresh'
     prefix='refresh' if refreshing else 'upgrade'
     if refreshing:
-        from .refresh import prepare_row, compute_patchir, regression, REFRESH_PROTOCOL, source_diff_identity
+        from .refresh import prepare_row, compute_patchir, regression, REFRESH_PROTOCOL, source_diff_identity, reuse_patchir_for_source_diff
     def prepare(row):
         options=dict(assembly_format=a.assembly_format,assembly_data_mode=a.assembly_data_mode,
                      opt=a.opt,objdump=a.objdump,timeout=a.timeout,max_module_mb=a.max_module_mb)
@@ -153,7 +153,9 @@ def _upgrade_locked(a):
             'migration_protocol':common.VERSION,'tool_versions':versions,
             'code_sha256':migration_code_digest()}
     if refreshing:
-        config.update(refresh_protocol=REFRESH_PROTOCOL,source_diff_mode=a.source_diff_mode,**source_diff_identity())
+        config.update(refresh_protocol=REFRESH_PROTOCOL,source_diff_mode=a.source_diff_mode,
+            patchir_policy=getattr(a,'patchir_policy','recompute'),
+            recompute_functions=sorted(set(filter(None,getattr(a,'recompute_functions','').split(',')))),**source_diff_identity())
     inputs=[]; caches=[]; totals=Counter();patches=set()
     for batch in discover(old):
         target=work/batch.name;target.mkdir(exist_ok=True)
@@ -214,6 +216,13 @@ def _upgrade_locked(a):
                     if not refreshing and cached and cached[2]=='ok' and cached[1]:
                         try:result=reusable_patchir(json.loads(cached[0]),upgraded,json.loads(cached[1]),prior_cfg,config)
                         except (ValueError,KeyError,TypeError):pass
+                    if refreshing and config['patchir_policy']!='recompute':
+                        forced=config['patchir_policy']=='affected' and upgraded['function_name'] in config['recompute_functions']
+                        if not forced and cached and cached[2]=='ok' and cached[1]:
+                            try:result=reuse_patchir_for_source_diff(json.loads(cached[0]),upgraded,json.loads(cached[1]),prior_cfg,config)
+                            except (ValueError,KeyError,TypeError):pass
+                        if not forced and result is None and config['patchir_policy']=='reuse':
+                            raise ValueError('no valid cached PatchIR for diff-only reuse')
                     if result is None:
                         if getattr(a,'require_cached_patchir',False):raise ValueError('no valid cached PatchIR; strict cache reuse requested')
                         result=compute_patchir(upgraded,config) if refreshing else augment(upgraded,config)
@@ -222,6 +231,8 @@ def _upgrade_locked(a):
                         with journal:journal.execute('INSERT OR IGNORE INTO stages VALUES(?,?)',(sid,'patchir_reused'))
                     with journal:journal.execute('INSERT OR IGNORE INTO stages VALUES(?,?)',(sid,'patchir_success'))
                     if refreshing:
+                        from .visibility import visibility
+                        result['input_observability']=visibility(upgraded,result)
                         previous_result=json.loads(cached[1]) if cached and cached[1] else None
                         with journal:journal.execute('INSERT OR REPLACE INTO regressions VALUES(?,?)',
                             (sid,common.dump(regression(row,upgraded,result,previous_result))))
@@ -283,12 +294,15 @@ def main(argv=None):
         if action.dest not in ('help','require_cached_patchir'):
             refresh_parser._add_action(action)
     refresh_parser.add_argument('--source-diff-mode',choices=('ast','line'),default='ast')
+    refresh_parser.add_argument('--patchir-policy',choices=('recompute','reuse','affected'),default='recompute')
+    refresh_parser.add_argument('--recompute-functions',default='',help='comma-separated function names for affected policy')
     s=sub.add_parser('stats');s.add_argument('--cache',required=True)
     s=sub.add_parser('audit');s.add_argument('--input',required=True);s.add_argument('--report')
     s.add_argument('--verify-native',action='store_true');s.add_argument('--cache');s.add_argument('--opt',default='opt-18');s.add_argument('--objdump',default='llvm-objdump-18')
     s=sub.add_parser('merge');s.add_argument('--inputs',nargs='+',required=True);s.add_argument('--caches',nargs='+',required=True);s.add_argument('--cache',required=True);s.add_argument('--out',required=True);s.add_argument('--resume',action='store_true')
     a=p.parse_args(argv)
     if a.command in ('upgrade','refresh'):
+        if a.command=='refresh' and a.patchir_policy=='affected' and not a.recompute_functions.strip():p.error('affected requires --recompute-functions')
         if a.timeout<1 or a.max_module_mb<1 or a.limit<0:p.error('invalid resource limit')
         result=upgrade(a)
     elif a.command=='audit':
