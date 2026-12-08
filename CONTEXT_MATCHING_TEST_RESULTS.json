@@ -1,0 +1,17 @@
+{
+  "passed": 239,
+  "subtests_passed": 77,
+  "skipped": 0,
+  "real_regression_cases": 12,
+  "report": "docs/context-matching-validation.md",
+  "full_history_compilation": false,
+  "refreshed_variants": 63,
+  "refresh_failed": 0,
+  "published": 62,
+  "quality_quarantine": 1,
+  "source_and_assembly_unchanged": true,
+  "native_audit": {
+    "reverified": 62,
+    "issues": []
+  }
+}

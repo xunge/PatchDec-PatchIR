@@ -1,0 +1,5 @@
+{
+  "rules": [
+    {"callee": "expat_free", "argument": 2, "type": "i32", "arity": 3}
+  ]
+}

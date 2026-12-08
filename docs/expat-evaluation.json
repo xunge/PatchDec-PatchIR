@@ -1,0 +1,355 @@
+{
+  "date": "2026-10-19",
+  "metric": "default model added + deleted lines; not semantic equivalence",
+  "baseline": "/home/jiang/dataset/patchir_eval/expat_v02/details.csv",
+  "evaluation": "/tmp/patchir-expat-verified-evaluation",
+  "top10_audits": "/tmp/patchir-expat-verified-top10",
+  "source_sha256": {
+    "patchir/diagnostics.py": "9d0c04d4eeaab567e100592821fc05b2c5d5bb407f667c0cb079355e972b0131",
+    "patchir/function_diff.py": "f5d8d35c0588e6b1494f75f94f7d024df3f265f93fa41a687eb61bb300ff3e38",
+    "patchir/errors.py": "e486205f450d09017661d4161a8592dafbed5dac11c0b7c9c8259e7d5cd59baf",
+    "patchir/align.py": "d9604d59694a05fbaea73582ff2acd702a026b058f9f4e63a434a392c2ede0a7",
+    "patchir/batch.py": "844398135ef51cd1bbf5911900cefe0f0378da04f3dddf2aa7a15a81d429f4c0",
+    "patchir/artifacts.py": "9c9e1b2e345e0d2d9e479c6ae1d210119c5c35827d3143516e4c4b223efdff35",
+    "patchir/presentation.py": "45cbe31dc01ab226b9ecbe3905e77d6dc6698b0877f0c8fd4066340496a161f9",
+    "patchir/__main__.py": "37d7d1b2e468c3deccf200b2c546a3836825f8e3bd5712263f7b725702040465",
+    "patchir/metrics.py": "bd23bb95c73d4b4fd31860e58ad2e9b7eb74d9a53af2f2e003541f7034b055fa",
+    "patchir/driver.py": "5b53d3cdd51132910697b3f06fcdecfa8496fc273d35c211b155547fa8e126cb",
+    "patchir/comparison.py": "4a30325c961fda2b300603a6b39759a9866136c7ef22fe0f8082cf96775c74b6",
+    "patchir/alignment_quality.py": "c7f85e540837605f455285f088c16c9dce7afd27f7c1df77fcca71a2efff1b2e",
+    "patchir/toolchain.py": "fb3661972925261d9286ad6f8bade32cb914312751767f6df4d9bda4425b9492",
+    "patchir/__init__.py": "8f904003767a2cfdc46838470a04f23731b9759abd0ae264be6b81506e0980bf",
+    "patchir/match_features.py": "71f6846275e07191843653bde30156a1816f0044bb28ec0dd2870817374b9c1a",
+    "build/PatchIR.so": "dc333af93d3de0121ab5534b02769431ad4262f224d7c8dfcc43adccf659b314"
+  },
+  "pairs": 1877,
+  "missing_pairs": 11,
+  "improved": 185,
+  "same": 1692,
+  "regressed": 0,
+  "new_zero_diffs": 0,
+  "totals": {
+    "before": 31111,
+    "after": 28417
+  },
+  "by_opt": {
+    "O0": {
+      "pairs": 472,
+      "before": 5611,
+      "after": 5227
+    },
+    "O1": {
+      "pairs": 466,
+      "before": 8171,
+      "after": 7437
+    },
+    "O2": {
+      "pairs": 467,
+      "before": 8219,
+      "after": 7483
+    },
+    "O3": {
+      "pairs": 472,
+      "before": 9110,
+      "after": 8270
+    }
+  },
+  "top10": [
+    {
+      "sample": "dcefdf6d68a09bde",
+      "level": "o0",
+      "old": 100,
+      "new": 100
+    },
+    {
+      "sample": "dcefdf6d68a09bde",
+      "level": "o1",
+      "old": 335,
+      "new": 335
+    },
+    {
+      "sample": "dcefdf6d68a09bde",
+      "level": "o2",
+      "old": 337,
+      "new": 333
+    },
+    {
+      "sample": "dcefdf6d68a09bde",
+      "level": "o3",
+      "old": 419,
+      "new": 393,
+      "diagnostic_changed": 325,
+      "diagnostic_operands_hidden": {
+        "before": 44,
+        "after": 46
+      }
+    },
+    {
+      "sample": "a8269028fc5a5814",
+      "level": "o0",
+      "old": 24,
+      "new": 24
+    },
+    {
+      "sample": "a8269028fc5a5814",
+      "level": "o1",
+      "old": 328,
+      "new": 80
+    },
+    {
+      "sample": "a8269028fc5a5814",
+      "level": "o2",
+      "old": 326,
+      "new": 80
+    },
+    {
+      "sample": "a8269028fc5a5814",
+      "level": "o3",
+      "old": 378,
+      "new": 84,
+      "diagnostic_changed": 4,
+      "diagnostic_operands_hidden": {
+        "before": 40,
+        "after": 40
+      }
+    },
+    {
+      "sample": "d57e6834ab81867c",
+      "level": "o0",
+      "old": 29,
+      "new": 29
+    },
+    {
+      "sample": "d57e6834ab81867c",
+      "level": "o1",
+      "old": 61,
+      "new": 57
+    },
+    {
+      "sample": "d57e6834ab81867c",
+      "level": "o2",
+      "old": 69,
+      "new": 67
+    },
+    {
+      "sample": "d57e6834ab81867c",
+      "level": "o3",
+      "old": 303,
+      "new": 297,
+      "diagnostic_changed": 297,
+      "diagnostic_operands_hidden": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "sample": "a662c0b51d0ac9a5",
+      "level": "o0",
+      "old": 56,
+      "new": 54
+    },
+    {
+      "sample": "a662c0b51d0ac9a5",
+      "level": "o1",
+      "old": 205,
+      "new": 205
+    },
+    {
+      "sample": "a662c0b51d0ac9a5",
+      "level": "o2",
+      "old": 219,
+      "new": 219
+    },
+    {
+      "sample": "a662c0b51d0ac9a5",
+      "level": "o3",
+      "old": 253,
+      "new": 243,
+      "diagnostic_changed": 219,
+      "diagnostic_operands_hidden": {
+        "before": 13,
+        "after": 15
+      }
+    },
+    {
+      "sample": "fb6c34890c097b59",
+      "level": "o0",
+      "old": 194,
+      "new": 2
+    },
+    {
+      "sample": "fb6c34890c097b59",
+      "level": "o1",
+      "old": 118,
+      "new": 2
+    },
+    {
+      "sample": "fb6c34890c097b59",
+      "level": "o2",
+      "old": 118,
+      "new": 2
+    },
+    {
+      "sample": "fb6c34890c097b59",
+      "level": "o3",
+      "old": 118,
+      "new": 2,
+      "diagnostic_changed": 2,
+      "diagnostic_operands_hidden": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "sample": "2eb9ad056465ec15",
+      "level": "o0",
+      "old": 51,
+      "new": 51
+    },
+    {
+      "sample": "2eb9ad056465ec15",
+      "level": "o1",
+      "old": 174,
+      "new": 174
+    },
+    {
+      "sample": "2eb9ad056465ec15",
+      "level": "o2",
+      "old": 171,
+      "new": 171
+    },
+    {
+      "sample": "2eb9ad056465ec15",
+      "level": "o3",
+      "old": 171,
+      "new": 171,
+      "diagnostic_changed": 171,
+      "diagnostic_operands_hidden": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "sample": "dfa018768fae0e41",
+      "level": "o0",
+      "old": 51,
+      "new": 51
+    },
+    {
+      "sample": "dfa018768fae0e41",
+      "level": "o1",
+      "old": 172,
+      "new": 172
+    },
+    {
+      "sample": "dfa018768fae0e41",
+      "level": "o2",
+      "old": 171,
+      "new": 171
+    },
+    {
+      "sample": "dfa018768fae0e41",
+      "level": "o3",
+      "old": 171,
+      "new": 171,
+      "diagnostic_changed": 171,
+      "diagnostic_operands_hidden": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "sample": "abba298e041ded61",
+      "level": "o0",
+      "old": 38,
+      "new": 38
+    },
+    {
+      "sample": "abba298e041ded61",
+      "level": "o1",
+      "old": 116,
+      "new": 116
+    },
+    {
+      "sample": "abba298e041ded61",
+      "level": "o2",
+      "old": 116,
+      "new": 116
+    },
+    {
+      "sample": "abba298e041ded61",
+      "level": "o3",
+      "old": 146,
+      "new": 146,
+      "diagnostic_changed": 68,
+      "diagnostic_operands_hidden": {
+        "before": 46,
+        "after": 45
+      }
+    },
+    {
+      "sample": "b51a1cfb7f079fad",
+      "level": "o0",
+      "old": 0,
+      "new": 0
+    },
+    {
+      "sample": "b51a1cfb7f079fad",
+      "level": "o1",
+      "old": 120,
+      "new": 26
+    },
+    {
+      "sample": "b51a1cfb7f079fad",
+      "level": "o2",
+      "old": 140,
+      "new": 26
+    },
+    {
+      "sample": "b51a1cfb7f079fad",
+      "level": "o3",
+      "old": 140,
+      "new": 26,
+      "diagnostic_changed": 0,
+      "diagnostic_operands_hidden": {
+        "before": 13,
+        "after": 13
+      }
+    },
+    {
+      "sample": "57032ca0b136fb62",
+      "level": "o0",
+      "old": 26,
+      "new": 26
+    },
+    {
+      "sample": "57032ca0b136fb62",
+      "level": "o1",
+      "old": 98,
+      "new": 90
+    },
+    {
+      "sample": "57032ca0b136fb62",
+      "level": "o2",
+      "old": 98,
+      "new": 90
+    },
+    {
+      "sample": "57032ca0b136fb62",
+      "level": "o3",
+      "old": 128,
+      "new": 98,
+      "diagnostic_changed": 6,
+      "diagnostic_operands_hidden": {
+        "before": 46,
+        "after": 46
+      }
+    }
+  ],
+  "verification": {
+    "unit_tests_passed": 149,
+    "top10_self_controls": 10,
+    "top10_deterministic_repeats": 10,
+    "top10_audits": 40
+  }
+}

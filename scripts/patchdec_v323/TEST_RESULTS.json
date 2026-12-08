@@ -1,0 +1,433 @@
+{
+  "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "formatter_tested": false,
+  "fixture_scope": "8 synthetic patch pairs, O0/O2, original ELF and V3.1 captures; not user real-project sample counts",
+  "function_only_binary_tests": {
+    "passed": 16,
+    "tests": [
+      "O0(): scoped function mapping",
+      "O0(): unrelated address drift",
+      "O0('-ffunction-sections',): scoped function mapping",
+      "O0('-ffunction-sections',): unrelated address drift",
+      "O0: raw global/function-pointer, data-only isolation",
+      "O0: standard library and data visibility",
+      "O0: address-only conservative classification",
+      "O2(): scoped function mapping",
+      "O2(): unrelated address drift",
+      "O2('-ffunction-sections',): scoped function mapping",
+      "O2('-ffunction-sections',): unrelated address drift",
+      "O2: raw global/function-pointer, data-only isolation",
+      "O2: standard library and data visibility",
+      "O2: address-only conservative classification",
+      "paired callable evidence for NOTYPE address",
+      "defined function address"
+    ]
+  },
+  "legacy_full_semantic_binary_tests": {
+    "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "tests": [
+      {
+        "case": "unrelated_function_relocation_and_layout_change",
+        "opt": "O0",
+        "function_sections": false,
+        "ignored": 3,
+        "pass": true
+      },
+      {
+        "case": "nonempty_target_patch_excludes_neighbor_symbols",
+        "opt": "O0",
+        "function_sections": false,
+        "pass": true
+      },
+      {
+        "case": "unrelated_function_relocation_and_layout_change",
+        "opt": "O0",
+        "function_sections": true,
+        "ignored": 0,
+        "pass": true
+      },
+      {
+        "case": "nonempty_target_patch_excludes_neighbor_symbols",
+        "opt": "O0",
+        "function_sections": true,
+        "pass": true
+      },
+      {
+        "case": "section_relative_function_pointer_initializer_change",
+        "opt": "O0",
+        "pass": true
+      },
+      {
+        "case": "nonzero_section_addend_object_resolution",
+        "opt": "O0",
+        "pass": true
+      },
+      {
+        "case": "readonly_string_content_change",
+        "opt": "O0",
+        "pass": true
+      },
+      {
+        "case": "real_basic_blocks_and_branch_target_binding",
+        "opt": "O0",
+        "pass": true,
+        "blocks": {
+          "exact_or_entry_block_matches": 3,
+          "before_blocks": 4,
+          "after_blocks": 4
+        }
+      },
+      {
+        "case": "unrelated_function_relocation_and_layout_change",
+        "opt": "O2",
+        "function_sections": false,
+        "ignored": 3,
+        "pass": true
+      },
+      {
+        "case": "nonempty_target_patch_excludes_neighbor_symbols",
+        "opt": "O2",
+        "function_sections": false,
+        "pass": true
+      },
+      {
+        "case": "unrelated_function_relocation_and_layout_change",
+        "opt": "O2",
+        "function_sections": true,
+        "ignored": 0,
+        "pass": true
+      },
+      {
+        "case": "nonempty_target_patch_excludes_neighbor_symbols",
+        "opt": "O2",
+        "function_sections": true,
+        "pass": true
+      },
+      {
+        "case": "section_relative_function_pointer_initializer_change",
+        "opt": "O2",
+        "pass": true
+      },
+      {
+        "case": "nonzero_section_addend_object_resolution",
+        "opt": "O2",
+        "pass": true
+      },
+      {
+        "case": "readonly_string_content_change",
+        "opt": "O2",
+        "pass": true
+      },
+      {
+        "case": "real_basic_blocks_and_branch_target_binding",
+        "opt": "O2",
+        "pass": true,
+        "blocks": {
+          "exact_or_entry_block_matches": 1,
+          "before_blocks": 2,
+          "after_blocks": 2
+        }
+      },
+      {
+        "case": "corrupt_relocation_rejected",
+        "pass": true,
+        "reason": "relocation does not fit one instruction"
+      }
+    ],
+    "passed": 17
+  },
+  "policy_tests_passed": 3,
+  "mode_results": {
+    "function-only": {
+      "total": {
+        "input_pairs": 8,
+        "retained_pairs": 7,
+        "training_pairs": 5,
+        "input_variants": 16,
+        "retained_variants": 14,
+        "training_variants": 10,
+        "rejected_variants_by_reason": {
+          "empty_after_canonicalization": 2
+        },
+        "rejected_pairs_by_reason": {
+          "empty_after_canonicalization": 1
+        },
+        "fully_rejected_pairs_by_reason": {
+          "empty_after_canonicalization": 1
+        },
+        "quality_flags": {
+          "external_record_layout_change": 2,
+          "external_data_initializer_change": 2
+        },
+        "quality_flags_pairs": {
+          "external_record_layout_change": 1,
+          "external_data_initializer_change": 1
+        },
+        "quality_flag_combinations": {
+          "(none)": 10,
+          "external_record_layout_change": 2,
+          "external_data_initializer_change": 2
+        },
+        "source_symbol_categories": {
+          "source_only_function_unknown_inline_or_eliminated": 2,
+          "raw_visible_global_not_renamed": 2,
+          "resolved_global_not_named_in_input": 2
+        },
+        "source_path_classes": {
+          "unknown": 14
+        },
+        "layout_impact_categories": {
+          "layout_change_uncertain_or_relevant": 4,
+          "layout_change_irrelevant_proven_subset": 2
+        },
+        "transformations": {
+          "enum_resolved": 4,
+          "record_typedef_resolved": 8,
+          "scalar_typedef_expanded": 8,
+          "dead_if_false": 4,
+          "void_noop": 4,
+          "constant_fold": 4,
+          "top_level_parameter_const": 2,
+          "complex_declarator_expanded": 4
+        },
+        "checks": {
+          "binding_ast_pass": 14,
+          "canonical_syntax_pass": 14,
+          "whole_module_ir_equal": 14,
+          "observable_variants": 14,
+          "local_identities_matched": 24,
+          "before_local_identities": 24,
+          "after_local_identities": 26,
+          "local_renames_matched": 6,
+          "external_renames_matched": 0,
+          "environment_removed_paths": 4,
+          "binary_boundary_pass": 14,
+          "ignored_outside_function_relocations": 0,
+          "negative_relative_relocation": 0,
+          "relocation_out_of_function": 0,
+          "aligned_declaration_identity_conflicts": 0,
+          "aligned_reference_identity_conflicts": 2,
+          "external_record_layout_change_variants": 2
+        },
+        "cross_opt": {
+          "consistent": 7,
+          "no_retained_variant": 1
+        },
+        "changed_lines": {
+          "raw_changed_lines": 28,
+          "normalized_changed_lines": 28,
+          "canonical_changed_lines": 28
+        },
+        "tokens": {
+          "normalized_tokens": 944,
+          "canonical_tokens": 902
+        },
+        "failure_examples": {
+          "empty_after_canonicalization": {
+            "sample_id": "unrelated_function_O0",
+            "detail": "{\"binary_observability\":\"no_instruction_or_relocation_difference\",\"dependency_analysis\":{\"external_data_initializer_changes\":[],\"external_definition_fingerprint_changes\":[],\"scope\":\"same-name directly referenced external definitions/ELF objects only; source fingerprint differences may be nonsemantic\"},\"layout_analysis\":{\"after_only_records\":[],\"before_only_records\":[],\"changes\":[],\"matched_records\":0,\"scope\":\"observed matching record identities; unmatched records are reported, not proven equivalent\"}}"
+          }
+        },
+        "normalization_success_rate": 0.875,
+        "normalization_pair_success_rate": 0.875,
+        "training_pair_eligible_rate": 0.625,
+        "training_eligible_rate": 0.625,
+        "token_reduction_rate": 0.044491525423728806,
+        "quality_metric_scope": "observed transformations and checks; no ground-truth spurious-edit or identity accuracy estimate"
+      },
+      "export_policy_counts": {
+        "variant_local_eligible": {
+          "variants": 10,
+          "pairs": 5
+        },
+        "consistent_eligible": {
+          "variants": 10,
+          "pairs": 5
+        },
+        "input_conflict_flags": {},
+        "fallback_levels": {
+          "3": 14
+        },
+        "scope": "before optional unit-existence check; export manifest gives final counts"
+      },
+      "manifest": {
+        "variants": {
+          "train": 10
+        },
+        "unique_pairs": 5,
+        "quarantine_flags": {
+          "external_record_layout_change": 2,
+          "external_data_initializer_change": 2
+        },
+        "quarantine_rows": 4,
+        "rejected_rows": 2
+      },
+      "deep_audit": {
+        "counts": {
+          "rows": 10,
+          "negative_relative_relocation": 0,
+          "relocation_out_of_function": 0,
+          "code_relocations": 17,
+          "ignored_outside_function_relocations": 0,
+          "deep_verified_rows": 10,
+          "passed_rows": 10,
+          "failed_rows": 0,
+          "unique_pairs": 5,
+          "pairs_cross_split": 0,
+          "same_input_conflicting_labels": 0,
+          "same_input_cross_split": 0
+        },
+        "issues": [],
+        "scope": "train/validation/test only; pair-shared deep uses stored shared map and verifies per-variant ELF coverage, not full union assignment"
+      }
+    },
+    "full-semantic": {
+      "total": {
+        "input_pairs": 8,
+        "retained_pairs": 7,
+        "training_pairs": 5,
+        "input_variants": 16,
+        "retained_variants": 14,
+        "training_variants": 10,
+        "rejected_variants_by_reason": {
+          "empty_after_canonicalization": 2
+        },
+        "rejected_pairs_by_reason": {
+          "empty_after_canonicalization": 1
+        },
+        "fully_rejected_pairs_by_reason": {
+          "empty_after_canonicalization": 1
+        },
+        "quality_flags": {
+          "external_record_layout_change": 2,
+          "external_data_initializer_change": 2
+        },
+        "quality_flags_pairs": {
+          "external_record_layout_change": 1,
+          "external_data_initializer_change": 1
+        },
+        "quality_flag_combinations": {
+          "(none)": 10,
+          "external_record_layout_change": 2,
+          "external_data_initializer_change": 2
+        },
+        "source_symbol_categories": {
+          "source_only_function_unknown_inline_or_eliminated": 2
+        },
+        "source_path_classes": {
+          "unknown": 14
+        },
+        "layout_impact_categories": {
+          "layout_change_uncertain_or_relevant": 4,
+          "layout_change_irrelevant_proven_subset": 2
+        },
+        "transformations": {
+          "enum_resolved": 4,
+          "record_typedef_resolved": 8,
+          "scalar_typedef_expanded": 8,
+          "dead_if_false": 4,
+          "void_noop": 4,
+          "constant_fold": 4,
+          "top_level_parameter_const": 2,
+          "complex_declarator_expanded": 4
+        },
+        "checks": {
+          "binding_ast_pass": 14,
+          "canonical_syntax_pass": 14,
+          "whole_module_ir_equal": 14,
+          "observable_variants": 14,
+          "local_identities_matched": 24,
+          "before_local_identities": 24,
+          "after_local_identities": 26,
+          "local_renames_matched": 6,
+          "external_renames_matched": 0,
+          "environment_removed_paths": 4,
+          "binary_boundary_pass": 14,
+          "ignored_outside_function_relocations": 0,
+          "negative_relative_relocation": 0,
+          "relocation_out_of_function": 0,
+          "aligned_declaration_identity_conflicts": 0,
+          "aligned_reference_identity_conflicts": 2,
+          "external_record_layout_change_variants": 2
+        },
+        "cross_opt": {
+          "consistent": 7,
+          "no_retained_variant": 1
+        },
+        "changed_lines": {
+          "raw_changed_lines": 28,
+          "normalized_changed_lines": 28,
+          "canonical_changed_lines": 28
+        },
+        "tokens": {
+          "normalized_tokens": 944,
+          "canonical_tokens": 902
+        },
+        "failure_examples": {
+          "empty_after_canonicalization": {
+            "sample_id": "unrelated_function_O0",
+            "detail": "{\"binary_observability\":\"no_instruction_or_relocation_difference\",\"dependency_analysis\":{\"external_data_initializer_changes\":[],\"external_definition_fingerprint_changes\":[],\"scope\":\"same-name directly referenced external definitions/ELF objects only; source fingerprint differences may be nonsemantic\"},\"layout_analysis\":{\"after_only_records\":[],\"before_only_records\":[],\"changes\":[],\"matched_records\":0,\"scope\":\"observed matching record identities; unmatched records are reported, not proven equivalent\"}}"
+          }
+        },
+        "normalization_success_rate": 0.875,
+        "normalization_pair_success_rate": 0.875,
+        "training_pair_eligible_rate": 0.625,
+        "training_eligible_rate": 0.625,
+        "token_reduction_rate": 0.044491525423728806,
+        "quality_metric_scope": "observed transformations and checks; no ground-truth spurious-edit or identity accuracy estimate"
+      },
+      "export_policy_counts": {
+        "variant_local_eligible": {
+          "variants": 10,
+          "pairs": 5
+        },
+        "consistent_eligible": {
+          "variants": 10,
+          "pairs": 5
+        },
+        "input_conflict_flags": {},
+        "fallback_levels": {
+          "3": 14
+        },
+        "scope": "before optional unit-existence check; export manifest gives final counts"
+      },
+      "manifest": {
+        "variants": {
+          "train": 10
+        },
+        "unique_pairs": 5,
+        "quarantine_flags": {
+          "external_record_layout_change": 2,
+          "external_data_initializer_change": 2
+        },
+        "quarantine_rows": 4,
+        "rejected_rows": 2
+      },
+      "deep_audit": {
+        "counts": {
+          "rows": 10,
+          "negative_relative_relocation": 0,
+          "relocation_out_of_function": 0,
+          "code_relocations": 17,
+          "ignored_outside_function_relocations": 0,
+          "deep_verified_rows": 10,
+          "passed_rows": 10,
+          "failed_rows": 0,
+          "unique_pairs": 5,
+          "pairs_cross_split": 0,
+          "same_input_conflicting_labels": 0,
+          "same_input_cross_split": 0
+        },
+        "issues": [],
+        "scope": "train/validation/test only; pair-shared deep uses stored shared map and verifies per-variant ELF coverage, not full union assignment"
+      }
+    }
+  },
+  "inference_cli_match": "rename_O0: function mapping and both full assembly inputs identical to stats output",
+  "limitations": [
+    "Clang 14 and clang-format unavailable locally",
+    "Full expanded selftest (46 variants) not executed; focused 16-variant test plus mode replay and independent audit completed",
+    "Remaining real AST/member failures not directly reproduced",
+    "Layout clearance conservative narrow subset only"
+  ]
+}

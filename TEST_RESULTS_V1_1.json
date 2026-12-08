@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-08",
+  "tests": {
+    "passed": 202,
+    "skipped": 4,
+    "subtests_passed": 72,
+    "skip_reason": "optional tree_sitter_c unavailable",
+    "upstream_passed": 6
+  },
+  "real_cjson": {
+    "new_O0_O3_samples": 4,
+    "upgraded_samples": 7,
+    "patchir_reused": 7,
+    "native_audit_issues": 0
+  },
+  "tokens": {
+    "old": 28302,
+    "new": 18056,
+    "reduction": 0.362,
+    "samples": 7
+  },
+  "full45_executed": false,
+  "report": "docs/v1.1-validation.md"
+}
