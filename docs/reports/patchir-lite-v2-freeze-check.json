@@ -1,0 +1,14 @@
+{
+  "code": {
+    "patchir/lite.py": true,
+    "patchir/minimal_diff.py": true,
+    "patchir/presentation.py": true,
+    "patchdec_pipeline/common.py": true,
+    "patchdec_pipeline/project_dataset.py": true
+  },
+  "datasets": {
+    "/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_082429/train.jsonl": true,
+    "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/output/lite33-final-data/train.jsonl": true
+  },
+  "fresh_v1_byte_identical": true
+}

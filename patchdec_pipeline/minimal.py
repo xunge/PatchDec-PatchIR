@@ -31,7 +31,28 @@ def training_row(row):
     return out
 
 
-def publish_minimal(db, out, provenance=None):
+def publish_minimal(db, out, provenance=None, patchir_profile=None):
+    spec=db.execute("SELECT value FROM meta WHERE key='spec'").fetchone()
+    cfg=json.loads(spec[0]).get('config',{}) if spec else {}
+    profile=patchir_profile or cfg.get('patchir_profile','full')
+    if profile not in ('full','lite'):raise ValueError('unknown PatchIR profile')
+    if profile=='full':return _publish_full(db,out,provenance)
+    if cfg.get('view','model')!='model':raise ValueError('PatchIR-Lite requires --view model')
+    out=Path(out).resolve()
+    if out.exists():raise FileExistsError(out)
+    full=out.with_name(out.name+'.full')
+    if not full.exists():_publish_full(db,full,provenance)
+    else:
+        # Only resume a Full archive from this exact cache and provenance.
+        manifest=json.loads((full/'manifest.json').read_text())
+        if manifest.get('audit_cache')!=db.execute('PRAGMA database_list').fetchone()[2] or manifest.get('provenance')!=(provenance or {}):
+            raise ValueError('existing Full archive differs from publication source')
+        if audit_minimal(full)['issues']:raise ValueError('existing Full archive failed audit')
+    from .project_dataset import project_dataset
+    return project_dataset(full,out,resume=out.with_name(out.name+'.projection-work').exists())
+
+
+def _publish_full(db, out, provenance=None):
     if db.execute("SELECT COUNT(*) FROM rows WHERE selected=1 AND status='pending'").fetchone()[0]:
         raise ValueError('augmentation incomplete')
     out=Path(out).resolve()
@@ -60,6 +81,11 @@ def publish_minimal(db, out, provenance=None):
         if not sum(counts.values()):
             raise ValueError('no eligible common training samples; inspect batch reports and global index')
         manifest={'version':'patchdec-training-minimal-v2','variants':{s:counts[s] for s in SPLITS},
+                  'patchir_profile':'full','patchir_profile_version':'1.0',
+                  'projection_rule_version':None,'removed_attribute_types':[],
+                  'source_dataset_version':'patchdec-training-minimal-v2',
+                  'stable_sample_identity':'inherited unchanged from sample_id',
+                  'split_seed':None,
                   'fields':list(IDENTITY+CONTENT),'cohort':'common','compiler_major':18,
                   'source_normalization':'existing V3.2.3 canonical normalization; not variables-only',
                   'assembly_raw':'verified Intel projection with original function symbols; referenced ELF constants optional',

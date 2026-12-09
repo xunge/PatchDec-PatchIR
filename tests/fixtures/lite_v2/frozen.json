@@ -1,0 +1,13 @@
+{
+  "code": {
+    "patchir/lite.py": "f00ace307fd15c4ac14f0c9c2c5a9b6eaf1809fa0cd5f9d2070648477d963584",
+    "patchir/minimal_diff.py": "cee16dc6f05c921b703e04fa39aabf463b78da09dd1cfec5c996e3facee0e0f7",
+    "patchir/presentation.py": "45cbe31dc01ab226b9ecbe3905e77d6dc6698b0877f0c8fd4066340496a161f9",
+    "patchdec_pipeline/common.py": "0bfe6cb8d6b5693cf2f9996a8b09ca21b7f728d2778211b8fded7aef02429936",
+    "patchdec_pipeline/project_dataset.py": "942c18149ae84e75814c3f0c7cf60d298bfaa74c4a18f0b41e3ad809173f4ce3"
+  },
+  "datasets": {
+    "/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_082429/train.jsonl": "993aeb0e7ae73c0c74266046dac083b905786e463f5d87e3ad5e047921f41b12",
+    "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/output/lite33-final-data/train.jsonl": "a91990a3bd0eae8999d4d2d55bf4ef5c03991af45ec6527fdb49a5a4354c6d5e"
+  }
+}

@@ -123,6 +123,13 @@ def augment(row,cfg):
         result={'patchir_before':x,'patchir_after':y,'patchir_diff':patch,
                 'patchir_native_before':native_a,'patchir_native_after':native_b,'patchir_native_diff':native_patch,
                 'patchir_symbol_mapping':mapping,'patchir_quality':report}
+        if cfg.get('patchir_profile','full')=='lite':
+            if cfg.get('view','model')!='model':
+                raise ValueError('PatchIR-Lite requires the model view')
+            from patchir.lite import project_pair
+            # Full remains the immutable primary cache evidence. A failed Lite
+            # projection cannot invalidate the direct ASM-to-C candidate.
+            result['patchir_lite']=project_pair(x,y)
         from .visibility import visibility
         result['input_observability']=visibility(row,result)
         return result

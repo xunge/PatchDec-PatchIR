@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "train": 4,
+    "binary_samples_reverified": 4
+  },
+  "issues": [],
+  "scope": "16 fields, file hashes, diff roundtrip, task conflicts; original Clang18 ELF/IR/context reverified and ASM re-rendered"
+}

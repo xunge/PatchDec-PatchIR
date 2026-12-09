@@ -1,0 +1,17 @@
+# PatchIR-Lite V2 implementation plan
+
+Goal: independent optional experimental projection of aligned Full, freezing Full/V1 outputs and rules. User authorizes direct development and existing-artifact regression; no history builds. Execute inline with TDD.
+
+Architecture: new lite_v2 module with five independent rule toggles and deterministic per-line witnesses; exact minimal Diff unchanged. New standalone conversion/analysis CLI reuses frozen dataset/task helpers without modifying V1 projection. LLVM18 layout helper reads existing original modules and derives offsets using DataLayout/GEP collectOffset, never regex layout guesses. Unsupported cases stay unchanged with diagnostics. Original artifacts, source, ASM and matching are read-only.
+
+- [x] Freeze SHA256 of Full/V1 modules and existing real33 datasets; write failed tests for no-rule identity, V1-only identity, lifetime, flags, memory, unsupported cases and SSA/CFG checks.
+- [x] Implement V2 projection and rule-aware validation; explicit abstraction warning, edit witnesses and per-rule impacts, auxiliary deletion requires no SSA result.
+- [x] Implement LLVM18 layout helper and cache binding to Full IDs/hashes; offset and symbolic-index GEP, preserve unknown/named-type/unsupported semantics with reasons. Unit fixtures cover padded structs, arrays, AS/index widths, dynamic indices and constant expressions.
+- [x] Implement immutable offline V2 journal/CLI, manifests/16 fields/task gates/direct baseline, pair/triple metrics and one-rule ablations with actual tokenizer. Test interruption/resume/hash safety and missing context.
+- [x] Inspect print O1 IR-only global vs ELF symbol/relocation using original files only; retain pir_only aliases and report reliable/failure evidence without injecting ASM names.
+- [x] Execute real33 Full/V1/V2 regressions and all tests, write reports/README commands. Check freeze hashes and unchanged non-PIR fields, no full45 build.
+
+Decisions: V2 defaults no rules, CLI supports explicit --rules list; --rules all is convenient opt-in. Legacy --patchir-profile lite continues V1. V2 command starts from Full only, not V1. Context optional: missing/bad hash => unchanged address plus diagnostic. Type aliases not provably tied to native type => preserve. Custom memory ops retain typed original arguments; address DSL explicit signed extend/truncate to pointer index width and modulo arithmetic, inbounds remains. Lifetime and arithmetic abstractions are not LLVM semantic equivalence.
+
+
+Verification: 333 passed, 2 opt-in skips, 77 subtests passed in final tests+integration_tests run. Real33 + SetNumberHelper4 all three-profile checks pass. Full/V1 code+dataset frozen SHA checks and byte-identical fresh V1 confirmed. All-five-rule Diff tokens 56728→56098; without-address configuration55626; all remain645 changed lines. Only8 recognized lifetime calls/uses removed; blocks1147, definitions2605, PHI231, load738/store428 unchanged. Independent review fixes: preserve unproven inbounds intermediate overflow; true untruncated native field offsets; separate type/value names and line boundaries; compare per-instruction use sequence, guard DSL multiplication roles; unknown/ABI lifetime arguments preserved. Lexer independently balanced for every rule. Native Full33 audit passes. printO1 maps only in report to ELF .data global_hooks (24 bytes, malloc/free/realloc offsets0/8/16); original aliases/ASM retained. No history compilation/full45 build.
