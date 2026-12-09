@@ -1,5 +1,10 @@
 # PatchDec–PatchIR 1.1
 
+简洁地址独立实验视图：见 [协议与执行命令](docs/compact-address.md) 和 [33条四版本对比](docs/reports/compact-address-33.md)。Full、Lite V1、Lite V2 保持冻结。
+新增：[独立 PatchIR-Lite V2 实验视图](docs/patchir-lite-v2.md)：Full/V1 冻结，五条规则独立开关，真实 DataLayout 地址查询、规则化验证与三方消融报告。[真实33条回归](docs/reports/patchir-lite-v2-33.md)。
+
+新增：[PatchIR-Lite 使用与命令](docs/patchir-lite.md)。Full 默认不变；已有16字段数据可离线投影，支持五类训练任务和真实 tokenizer 对比。[33条逐样本回归](docs/reports/patchir-lite33.md)。
+
 最新修复：[33条真实样本最小源码 Diff 与任务质量指南](docs/quality33-update.md)。C Diff **235→137**，源码/汇编文本和16字段不变；支持按受影响函数刷新PatchIR、任务级可选去重及源码端点关联划分。[逐样本回归报告](docs/reports/quality33-report.md)。
 
 新增：[上下文匹配、AST 源码 Diff 与无编译缓存刷新](docs/context-matching.md)。保留当前汇编及16字段，改进重复内联块/PHI身份；使用 `upgrade_dataset.py refresh` 强制更新 PatchIR，避免复用旧匹配结果。实际回归见 [匹配改进验证报告](docs/context-matching-validation.md)。

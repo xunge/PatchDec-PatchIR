@@ -1,0 +1,54 @@
+{
+  "patchir/lite_v2.py": {
+    "before": "93c45f7381b0398e949ddf691d1f31f3955d54d74b81c0ca9be0f5c19f7c9204",
+    "after": "93c45f7381b0398e949ddf691d1f31f3955d54d74b81c0ca9be0f5c19f7c9204"
+  },
+  "patchir/lite_v2_address.py": {
+    "before": "b60a183f6dba3fd2f6717e7753c215bd4b433eb978fc167224f1750ff51e3908",
+    "after": "b60a183f6dba3fd2f6717e7753c215bd4b433eb978fc167224f1750ff51e3908"
+  },
+  "cpp/LiteLayout.cpp": {
+    "before": "5ced78d213f4a92e77ff93684d1df62016cd9c28325dd9d5ca19185f6ac2a64c",
+    "after": "5ced78d213f4a92e77ff93684d1df62016cd9c28325dd9d5ca19185f6ac2a64c"
+  },
+  "patchdec_pipeline/lite_v2_dataset.py": {
+    "before": "51613ba1a9aa3415a23fdea9d8b42e6f0145edc3ab0ea75196eded6685151a56",
+    "after": "51613ba1a9aa3415a23fdea9d8b42e6f0145edc3ab0ea75196eded6685151a56"
+  },
+  "patchdec_pipeline/lite_v2_analysis.py": {
+    "before": "034c7522be9e4376e9377a50113b7532f33a4c5a068a46de77e3b0028ac89918",
+    "after": "034c7522be9e4376e9377a50113b7532f33a4c5a068a46de77e3b0028ac89918"
+  },
+  "patchir/lite.py": {
+    "before": "f00ace307fd15c4ac14f0c9c2c5a9b6eaf1809fa0cd5f9d2070648477d963584",
+    "after": "f00ace307fd15c4ac14f0c9c2c5a9b6eaf1809fa0cd5f9d2070648477d963584"
+  },
+  "patchir/minimal_diff.py": {
+    "before": "cee16dc6f05c921b703e04fa39aabf463b78da09dd1cfec5c996e3facee0e0f7",
+    "after": "cee16dc6f05c921b703e04fa39aabf463b78da09dd1cfec5c996e3facee0e0f7"
+  },
+  "patchir/presentation.py": {
+    "before": "45cbe31dc01ab226b9ecbe3905e77d6dc6698b0877f0c8fd4066340496a161f9",
+    "after": "45cbe31dc01ab226b9ecbe3905e77d6dc6698b0877f0c8fd4066340496a161f9"
+  },
+  "patchdec_pipeline/common.py": {
+    "before": "0bfe6cb8d6b5693cf2f9996a8b09ca21b7f728d2778211b8fded7aef02429936",
+    "after": "0bfe6cb8d6b5693cf2f9996a8b09ca21b7f728d2778211b8fded7aef02429936"
+  },
+  "patchdec_pipeline/project_dataset.py": {
+    "before": "942c18149ae84e75814c3f0c7cf60d298bfaa74c4a18f0b41e3ad809173f4ce3",
+    "after": "942c18149ae84e75814c3f0c7cf60d298bfaa74c4a18f0b41e3ad809173f4ce3"
+  },
+  "/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_082429/train.jsonl": {
+    "before": "993aeb0e7ae73c0c74266046dac083b905786e463f5d87e3ad5e047921f41b12",
+    "after": "993aeb0e7ae73c0c74266046dac083b905786e463f5d87e3ad5e047921f41b12"
+  },
+  "output/lite33-final-data/train.jsonl": {
+    "before": "a91990a3bd0eae8999d4d2d55bf4ef5c03991af45ec6527fdb49a5a4354c6d5e",
+    "after": "a91990a3bd0eae8999d4d2d55bf4ef5c03991af45ec6527fdb49a5a4354c6d5e"
+  },
+  "output/lite-v2-33-final-data/train.jsonl": {
+    "before": "7685ddf41a437f7ed4a0a7a01de866a42b7fa80f9ee45131a48ba28270179976",
+    "after": "7685ddf41a437f7ed4a0a7a01de866a42b7fa80f9ee45131a48ba28270179976"
+  }
+}

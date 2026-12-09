@@ -1,0 +1,251 @@
+{
+  "version": "patchdec-training-minimal-v2",
+  "fields": [
+    "sample_id",
+    "project",
+    "patch_id",
+    "optimization",
+    "source_before",
+    "source_after",
+    "source_normalized_before",
+    "source_normalized_after",
+    "source_normalized_diff",
+    "assembly_raw_before",
+    "assembly_raw_after",
+    "assembly_normalized_before",
+    "assembly_normalized_after",
+    "patchir_before",
+    "patchir_after",
+    "patchir_diff"
+  ],
+  "patchir_profile": "lite-v2-compact-address",
+  "patchir_profile_version": "1.0-experimental",
+  "projection_rule_version": "1",
+  "rules": [
+    "strip-inferred-attributes",
+    "strip-lifetime-intrinsics",
+    "abstract-arithmetic-flags",
+    "normalize-memory-intrinsics",
+    "normalize-address-expressions"
+  ],
+  "rule_order": [
+    "strip-inferred-attributes",
+    "strip-lifetime-intrinsics",
+    "abstract-arithmetic-flags",
+    "normalize-memory-intrinsics",
+    "normalize-address-expressions"
+  ],
+  "disabled_rules": [],
+  "parameters": {
+    "strip-inferred-attributes": {
+      "implementation": "frozen Lite V1 1.0/rule1",
+      "code_sha256": "f00ace307fd15c4ac14f0c9c2c5a9b6eaf1809fa0cd5f9d2070648477d963584"
+    },
+    "strip-lifetime-intrinsics": {
+      "operations": [
+        "llvm.lifetime.start.pN",
+        "llvm.lifetime.end.pN"
+      ],
+      "signature": "unassigned call void (i64 constant, matching-AS simple pointer with only known inferred/align attributes); ABI/unknown argument attributes preserved by retaining the call"
+    },
+    "abstract-arithmetic-flags": {
+      "add/sub/mul/shl": [
+        "nuw",
+        "nsw"
+      ],
+      "zext": [
+        "nneg"
+      ],
+      "freeze_inbounds_abi_atomic_preserved": true
+    },
+    "normalize-memory-intrinsics": {
+      "operations": [
+        "memset",
+        "memcpy",
+        "memmove"
+      ],
+      "grammar": "op(original typed destination, original typed source/value, typed length, i1 volatile)",
+      "unsupported": "preserve"
+    },
+    "normalize-address-expressions": {
+      "grammar": "addr[.inbounds](base, term [ + term...]); term = SSA [ * positive_scale] | signed_constant; fallback addr.calc[.inbounds](typed_base,index_bits=N,offset=C,terms=[iW value * scale,...])",
+      "arithmetic": "sign-extend/truncate indices to N; modulo 2^N offsets; pointer addition updates low N bits and preserves higher bits",
+      "inbounds": "preserved only for native-proven single nonzero contribution; other paths stay raw",
+      "engine": "LLVM18 DataLayout/GEP collectOffset/StructLayout; no named model type alias guessing"
+    }
+  },
+  "address_protocol": {
+    "version": "1.0-experimental",
+    "grammar": "addr[.inbounds](base, term [ + term...]); term = SSA [ * positive_scale] | signed_constant",
+    "defaults_are_module_verified": true,
+    "compact_defaults": {
+      "address_space": 0,
+      "pointer_bits": 64,
+      "index_bits": 64,
+      "dynamic_index_type": "i64"
+    },
+    "module_layouts": {
+      "232ea462885ad0c4cc31955efb8d149aac911c4a28257048f15b69ebf8c3de31": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "1d06c1da6a3f47961d12cada2afcb71ab471ed1fb6369010db5176849dd16a6d": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "6003fd8b22b5cf5073092126f346a4ab06a346ca4e8c39b582210c1e680421ea": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "c056964334de372d1aa090c2650a23803c23dce88c45f34c41defd85100c3668": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "91c02eefc00c35c0bb8a9d55159d9bfb93ce8d5d5370b25076e1802c75b1c0ac": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "7915c90bf743d5489234ca5357aaea37f5688183b3abc8f05dedcd7b0b66f86e": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "bd98a4bdf8ee9e60c50e74e9933cdefe8c23bb66a14b296635413c94e8577973": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "bfa77c9dba261d848ec2bf56fce39cfcd392f702a81b3eb22afab747d579e095": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "adf88df84d57de0d8dcbe72e1a1b6a2995864a3b121f7e0ba085a8df34c78a1e": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "1677967e18a8daa206d0a5bb4818221bd7b9b2303b2c7eb04ddffe31fb070e7d": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "e0ee90c3ce486e51848f11961ffd7a9245b43e57f46c163ac60a58d0d13789a1": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "748cecb61d453a6ffcce19e721d0df3d078447e115fc9b3f717051fcbfd74bfc": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "d09afcbec7f76fb5185ceb31761798f7f8a5d5aa6112b45264f57cba39f43f8a": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "dbb3cbb53b27c489c61cf07994e0c4a67fd92613068a9caa2d2348fb62156687": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "5bc80e3adf6a0a71ae365412b9c153eec652d21411781cb97ea69f926e82ba7f": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "025e4071f182db11c2eff436112df26822c3bf9eeebf87dea7738d2c6871d6be": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "f4eb74869c49280aece81b099ce343c54199ee20ce10d78096bcadf4f6e91eaa": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "276ed791673b2138b13e68c1b8464af13d429c836a72b2502cbd7f03006b87cf": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "f2a1f1a466a60a900b3595a5c077d15f46ce17b9bcd21c28a7a4b50d1dd2c319": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "1e61e7682e031b4f11320827414b12ea6622051cc4bf8eafe5d287831a4e6d80": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "69bfb899c7251159f086348a810fa059df7540aed732abfec9ea2402aa9c7005": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "5290ff7de87967bdc819292937173d80f8f89e433d607ea202025fd86b17a2fe": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "f8309bf7fe3f6a052e55db08c5070cd6084b19e9a5bdd17ae04ebdb45015023b": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "b8c54da4cbc9e5917c8a4794933af4881d8dce60bb5faebffed2e541158dd73e": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "f9a53e11d3153aff8839557f5b510ffa6b7417d4a43cb27219ee66dc644cd475": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "98595951c103d5cf53c2750291d715d771c374a23f342ed562fb2f1e9575b51b": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "81f930304b2f3d14c10aa3d86f5c300afb991deae6fe054721052f87ed9b8211": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "07117e286218d8fb5efe8579f389540daa77690bab9e128fe81b775f52c3932e": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "28145683075d3732ca583a77efccec9859439bb13fc0cb2a7721561a19f59c2e": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "fbdcda8a601750696c6550fc5668646768890fde9ebca18fd0dc6b57ba05db0b": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "000be674ce5e45de3ac1899ea625ac48dd1e5dfc4de97c980c69a61c6419f035": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "0221ee9f26083f0f65017bf4a0075715a89d23950219a9804df01121aed087ad": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "c67218fbdd8e3081c5abadd0e406b97d28651cb0713f25ad74732b65a263d475": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+    },
+    "fallback": "typed addr.calc or original GEP",
+    "inbounds": "single nonzero native contribution; signed multiply/add overflow and original object bounds remain poison constraints"
+  },
+  "warning": "Abstract training view: lifetime and arithmetic constraints may be omitted; not executable LLVM IR or a semantic-equivalence claim.",
+  "patchir_projection_executable": false,
+  "source_dataset": "/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_082429",
+  "source_dataset_version": "patchdec-training-minimal-v2",
+  "provenance": {
+    "run_sha256": "8c6a777266a40dcc2af82d5bc0bef0c81db0cec5a2a06d59782efb3fd7749493",
+    "run_file": "/home/jiang/projects/patchdec/runs/cjson_examples_20261208_082429/run.json",
+    "versions": {
+      "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-18/bin",
+      "llc": "Ubuntu LLVM version 18.1.3\n  Optimized build.\n  Default target: x86_64-pc-linux-gnu\n  Host CPU: znver4\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    m68k        - Motorola 68000 family\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv64     - 64-bit RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n    xtensa      - Xtensa 32",
+      "objdump": "Ubuntu LLVM version 18.1.3\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    m68k        - Motorola 68000 family\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv64     - 64-bit RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n    xtensa      - Xtensa 32",
+      "clang_format": "Ubuntu clang-format version 18.1.3 (1ubuntu1)",
+      "opt": "Ubuntu LLVM version 18.1.3\n  Optimized build.\n  Default target: x86_64-pc-linux-gnu\n  Host CPU: znver4",
+      "cxx": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-18/bin",
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "python_packages": {
+        "PyYAML": "6.0.4",
+        "tree-sitter": "0.25.2",
+        "tree-sitter-c": "0.24.2"
+      },
+      "libclang": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+    },
+    "refs": {
+      "cjson": "6d9f2443ab071f86e5d9b43025a40929ec41c46c"
+    },
+    "view": "model"
+  },
+  "stable_sample_identity": "inherited unchanged",
+  "split_seed": null,
+  "variants": {
+    "train": 33,
+    "validation": 0,
+    "test": 0
+  },
+  "projection_failures": 0,
+  "observability": {
+    "empty_lite_diff": 0,
+    "full_change_removed_by_attributes": 0,
+    "asm_visible_lite_empty": 0,
+    "full_and_lite_empty": 0
+  },
+  "note": "full_change_removed_by_attributes is legacy generic projection-only empty count; V2 may remove lifetime/flags too",
+  "rule_changed_input_lines": {
+    "abstract-arithmetic-flags": 43,
+    "normalize-address-expressions": 147,
+    "normalize-memory-intrinsics": 63,
+    "strip-inferred-attributes": 213,
+    "strip-lifetime-intrinsics": 8
+  },
+  "fallback_reasons": {
+    "strip-lifetime-intrinsics: unsupported call shape": 2,
+    "normalize-memory-intrinsics: unsupported call shape": 2
+  },
+  "task_reports": {
+    "asm_to_patchir": {
+      "common_eligible_rows": 28,
+      "reasons": {}
+    },
+    "patchir_to_c": {
+      "common_eligible_rows": 27,
+      "reasons": {}
+    },
+    "asm_to_c": {
+      "common_eligible_rows": 28,
+      "reasons": {}
+    },
+    "asm_and_patchir_to_c": {
+      "common_eligible_rows": 28,
+      "reasons": {}
+    },
+    "asm_to_patchir_and_c": {
+      "common_eligible_rows": 28,
+      "reasons": {}
+    }
+  },
+  "paired_common_rows": 27,
+  "direct_baseline": "direct/asm_to_c",
+  "frozen_identity": {
+    "inputs": {
+      "train": {
+        "path": "/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_082429/train.jsonl",
+        "sha256": "993aeb0e7ae73c0c74266046dac083b905786e463f5d87e3ad5e047921f41b12"
+      },
+      "validation": {
+        "path": "/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_082429/validation.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test": {
+        "path": "/home/jiang/projects/patchdec/dataset_cjson_examples_20261208_082429/test.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "source_manifest": "5084580faca13a7f3ec2ef78d64942be68693bc05f44e8f3bd6ca7ae8ff65228",
+    "code": {
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/patchdec_pipeline/compact_dataset.py": "f3c1f7fbc4b56c27939d1ef769f799c91922aa6d0b73cfdc2351ce03cdc439d2",
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/patchir/lite.py": "f00ace307fd15c4ac14f0c9c2c5a9b6eaf1809fa0cd5f9d2070648477d963584",
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/patchir/lite_v2.py": "93c45f7381b0398e949ddf691d1f31f3955d54d74b81c0ca9be0f5c19f7c9204",
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/patchir/lite_v2_address.py": "b60a183f6dba3fd2f6717e7753c215bd4b433eb978fc167224f1750ff51e3908",
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/patchir/compact_address.py": "d8ebdb51126ea2475a193500942bb5fe204ebf5175eef39e122a8b8da073dbb5",
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/cpp/CompactLayout.cpp": "230b5f571378f68b2f6818b05a08138045b3cc85507948e27df9ecc256410ac1",
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/patchir/minimal_diff.py": "cee16dc6f05c921b703e04fa39aabf463b78da09dd1cfec5c996e3facee0e0f7",
+      "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/patchdec_pipeline/project_dataset.py": "942c18149ae84e75814c3f0c7cf60d298bfaa74c4a18f0b41e3ad809173f4ce3"
+    },
+    "cache": {
+      "path": "/home/jiang/projects/patchdec/runs/cjson_examples_20261208_082429/global.sqlite",
+      "records_sha256": "c19822157795ad789faeeaf34e696a9003cf99ac98d906fc5a61fd8e676b0fd7"
+    },
+    "helper": {
+      "path": "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/build/compact-layout-18",
+      "sha256": "ac6498cc011d2cc07bd8d529d9c615cc5641bce2904aaddbbe10e203016c4234"
+    },
+    "rules": [
+      "strip-inferred-attributes",
+      "strip-lifetime-intrinsics",
+      "abstract-arithmetic-flags",
+      "normalize-memory-intrinsics",
+      "normalize-address-expressions"
+    ],
+    "output": "/home/jiang/projects/patchdec/PatchDec-PatchIR-1.0/output/compact-address-33-data",
+    "profile": "lite-v2-compact-address"
+  },
+  "files": {
+    "train.jsonl": "d6afecc79788fe28a337eef611566c6208ab62dda995d33acea2a22190d32ea2",
+    "validation.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

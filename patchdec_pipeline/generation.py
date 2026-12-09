@@ -41,11 +41,46 @@ def atomic_json(path, value):
     write_json(tmp,value); os.replace(tmp,path)
 
 
-def check_identity(root, spec, resume):
+def validate_build_code_change(root, old, spec):
+    """Explicitly adopt code only before any downstream artifacts have been made.
+
+    Existing compilation caches remain keyed by their original compiler/config
+    fingerprints. Later capture and normalization audits still validate them.
+    This is an acknowledged code transition, not proof that the code is identical.
+    """
+    differences={k for k in old.keys() | spec.keys() if old.get(k)!=spec.get(k)}
+    if differences!={'code_sha256'} or not spec.get('options',{}).get('llvm_only'):
+        raise ValueError('build-code resume requires LLVM-only mode and ONLY code_sha256 to differ; changed: '+', '.join(sorted(differences)))
+    root=Path(root)
+    # Stage outputs live directly in the batch/attempt roots; never traverse
+    # millions of compiler caches or Git worktrees just to check stage names.
+    directories=[root,*root.glob('attempt-*'),*root.glob('batch-*'),*root.glob('batch-*/attempt-*')]
+    for directory in directories:
+        for pattern in ('normalization.sqlite*','normalize.done.json','normalized',
+                        'raw','export-raw.done.json','global.sqlite*','patchir.sqlite*'):
+            if next(directory.glob(pattern),None) is not None:
+                raise ValueError('build-code resume is limited to compile-commits/assemble-variants; downstream artifacts exist: '+str(directory/pattern))
+    for marker in Path(root).glob('batch-*/setup.done.json'):
+        if not stage_valid(marker.parent,'setup'):
+            raise ValueError('build-code resume rejected damaged setup: '+str(marker.parent))
+
+
+def check_identity(root, spec, resume, allow_build_code_change=False):
     root=Path(root);path=root/'run.json'
     if path.exists():
         if not resume:raise FileExistsError('run exists; add --resume: '+str(root))
-        if json.loads(path.read_text())!=spec:raise ValueError('run configuration, refs, tools or code changed; use a new work-root')
+        old=json.loads(path.read_text())
+        if old!=spec:
+            if not allow_build_code_change:
+                changed=', '.join(sorted(k for k in old.keys() | spec.keys() if old.get(k)!=spec.get(k)))
+                raise ValueError('run configuration, refs, tools or code changed ('+changed+'); use a new work-root')
+            validate_build_code_change(root,old,spec)
+            history_path=root/'code-resume-history.json'
+            history=json.loads(history_path.read_text()) if history_path.exists() else []
+            history.append({'previous_spec':old,'new_code_sha256':spec['code_sha256'],
+                            'time':time.time(),'scope':'explicit code adoption before downstream stages'})
+            atomic_json(history_path,history)
+            atomic_json(path,spec)
     else:
         if resume:raise FileNotFoundError('resume run.json missing: '+str(root))
         atomic_json(path,spec)
@@ -164,7 +199,8 @@ def preflight(a):
             import semantic32
             versions['libclang']=semantic32.api(a.libclang,18).version
         except (RuntimeError,OSError) as e:errors.append(str(e))
-    if not Path(a.plugin).is_file():errors.append('missing plugin: '+a.plugin)
+    if getattr(a,'llvm_only',False):pass
+    elif not Path(a.plugin).is_file():errors.append('missing plugin: '+a.plugin)
     elif 'opt' in tools:
         try:
             subprocess.run([tools['opt'],'-load-pass-plugin',str(Path(a.plugin).resolve()),'-passes=verify','-disable-output','-'],
@@ -177,10 +213,10 @@ def preflight(a):
     for folder in (ROOT/'patchir',ROOT/'patchdec_pipeline',ROOT/'patchdec_assembly',ROOT/'scripts/patchdec_v323',pd/'patchdec'):
         code.extend((str(p),file_sha(p)) for p in sorted(folder.glob('*.py')))
     # Concurrency and progress may change on resume; all content-affecting options are frozen.
-    options={k:v for k,v in vars(a).items() if k not in ('resume','dry_run','progress','batch_processes','build_jobs','normalize_jobs','patchir_jobs','global_build_jobs','global_normalize_jobs','global_patchir_jobs','retry_failed','out','attempt','previous_attempt')}
+    options={k:v for k,v in vars(a).items() if k not in ('resume','dry_run','progress','batch_processes','build_jobs','normalize_jobs','patchir_jobs','global_build_jobs','global_normalize_jobs','global_patchir_jobs','retry_failed','out','attempt','previous_attempt','resume_build_code_change')}
     spec={'version':'clang18-batched-v2','options':options,'projects':names,'refs':refs,
           'batches':partition(names,a.batch_size),'base_config_sha256':file_sha(a.base_config),
-          'code_sha256':digest(code),'plugin_sha256':file_sha(a.plugin),
+          'code_sha256':digest(code),'plugin_sha256':None if getattr(a,'llvm_only',False) else file_sha(a.plugin),
           'libclang_sha256':file_sha(a.libclang),'tools':tools,'versions':versions,
           'tool_sha256':{k:file_sha(v) for k,v in tools.items()}}
     return base,spec,env
@@ -243,9 +279,12 @@ def batch_worker(job):
         if a.retry_failed and previous.is_file():stats+=['--reuse-cache',str(previous),'--retry-rejected']
         run('normalize',stats,[cache,Path(str(cache)+'.report.json')])
         run('export-normalized',[py,vend/'filter_normalize_patchdec_v3_2_3.py','export','--cache',cache,'--require-units','--out',norm],_jsonl_outputs(norm))
+        if getattr(a,'llvm_only',False):
+            os.environ['PATCHDEC_PROGRESS_FILE']=env['PATCHDEC_PROGRESS_FILE'];emit('done',1,1)
+            return {'index':index,'input':str(norm)}
         pir=artifacts/'patchir.sqlite'
         cmd=[py,'-m','patchdec_pipeline','build','--inputs',norm,'--cache',pir,'--unit-root',pd,
-             '--plugin',a.plugin,'--opt',spec['tools']['opt'],'--view',a.view,'--jobs',str(a.patchir_jobs),
+             '--plugin',a.plugin,'--opt',spec['tools']['opt'],'--view',a.view,'--patchir-profile',a.patchir_profile,'--jobs',str(a.patchir_jobs),
              '--timeout',str(a.timeout),'--max-module-mb',str(a.max_module_mb),'--scratch',Path(a.work_root)/'scratch']
         if resume and pir.exists() and not stage_valid(artifacts,'patchir'):cmd+=['--resume']
         run('patchir',cmd,[pir,Path(str(pir)+'.report.json')])
@@ -310,15 +349,22 @@ def generate(a):
             raise ValueError('existing output does not match run identity')
         if json.loads((out/'manifest.json').read_text()).get('provenance',{}).get('run_sha256')!=digest(spec):
             raise ValueError('existing output does not match run identity')
-        from .minimal import audit_minimal
-        checked=audit_minimal(out)
+        if getattr(a,'llvm_only',False):
+            from .llvm_dataset import audit_llvm
+            checked=audit_llvm(out,spec['tools']['opt'],a.timeout)
+        elif a.patchir_profile=='lite':
+            from .project_dataset import audit_projected_dataset
+            checked=audit_projected_dataset(out,out.with_name(out.name+'.full'))
+        else:
+            from .minimal import audit_minimal
+            checked=audit_minimal(out)
         if checked['issues']:raise ValueError('existing output failed audit: '+str(checked['issues']))
         print('Dataset already complete: '+str(out));return 0
     work.mkdir(parents=True,exist_ok=True)
     with (work/'run.lock').open('a') as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:raise RuntimeError('another generator is using this work-root')
-        check_identity(work,spec,a.resume)
+        check_identity(work,spec,a.resume,getattr(a,'resume_build_code_change',False))
         attempt_file=work/'attempt.json'
         previous=json.loads(attempt_file.read_text())['path'] if attempt_file.exists() else '.'
         a.previous_attempt=previous
@@ -371,24 +417,40 @@ def generate(a):
         # Checkpoint the final phase too: never reuse results from changed batch caches.
         if a.progress:print('All batches finished; applying global conflict checks and exporting...',flush=True)
         with final_progress(work,a.progress):
-            db=merge_caches(global_cache,[r['input'] for r in results],[r['cache'] for r in results],resume=a.resume and global_cache.exists())
+            if getattr(a,'llvm_only',False):
+                from .store import create, discard_empty_index
+                resume_index=a.resume and global_cache.exists()
+                if resume_index and discard_empty_index(global_cache):resume_index=False
+                db=create(global_cache,[r['input'] for r in results],{'profile':'full-llvm-v1'},resume=resume_index)
+            else:
+                db=merge_caches(global_cache,[r['input'] for r in results],[r['cache'] for r in results],resume=a.resume and global_cache.exists())
             try:
-                manifest=publish_minimal(db,out,{'run_sha256':digest(spec),'run_file':str(work/'run.json'),
-                                               'versions':spec['versions'],'refs':spec['refs'],'view':a.view})
-                from .reporting import workflow_report
-                workflow_report(work,results,db,manifest)
+                provenance={'run_sha256':digest(spec),'run_file':str(work/'run.json'),
+                            'versions':spec['versions'],'refs':spec['refs']}
+                history=work/'code-resume-history.json'
+                if history.exists():provenance['code_resume_history']=json.loads(history.read_text())
+                if getattr(a,'llvm_only',False):
+                    from .llvm_dataset import publish_llvm
+                    manifest=publish_llvm(db,out,a.patchdec_root,spec['tools']['opt'],a.timeout,provenance)
+                else:
+                    provenance['view']=a.view
+                    manifest=publish_minimal(db,out,provenance)
+                    from .reporting import workflow_report
+                    workflow_report(work,results,db,manifest)
             finally:db.close()
-        print(json.dumps({'output':str(out),'variants':manifest['variants'],'rejected':manifest['rejected']},ensure_ascii=False,indent=2))
+        print(json.dumps({'output':str(out),'variants':manifest['variants'],'rejected':manifest.get('rejected',{}),'projection_failures':manifest.get('projection_failures',0)},ensure_ascii=False,indent=2))
     return 0
 
 
-def parser():
-    p=argparse.ArgumentParser(description=__doc__)
+def parser(llvm_only=False):
+    p=argparse.ArgumentParser(description='Generate source/ASM pairs with complete original LLVM18 modules.' if llvm_only else __doc__)
     for name in ('patchdec-root','git-root','base-config','work-root','out'):p.add_argument('--'+name,required=True)
     p.add_argument('--python',default=sys.executable)
     p.add_argument('--projects',help='optional comma-separated subset; default all local directories')
     for name,default in [('batch-size',5),('batch-processes',9),('build-jobs',1),('inner-jobs',1),('normalize-jobs',1),('patchir-jobs',1),('timeout',300),('max-module-mb',64),('global-build-jobs',9),('global-normalize-jobs',9),('global-patchir-jobs',9)]:
-        p.add_argument('--'+name,type=int,default=default)
+        if llvm_only and name in ('patchir-jobs','global-patchir-jobs','max-module-mb'):
+            p.set_defaults(**{name.replace('-','_'):default})
+        else:p.add_argument('--'+name,type=int,default=default)
     p.add_argument('--opts',default='0,1,2,3')
     p.add_argument('--limit-commits',type=int,default=0,help='new commits per project; 0 unlimited')
     p.add_argument('--limit-pairs',type=int,default=0,help='build pairs per batch; 0 unlimited')
@@ -397,27 +459,38 @@ def parser():
     p.add_argument('--assembly-format',choices=('compact','addressed'),default='compact')
     p.add_argument('--assembly-data-mode',choices=('none','referenced-constants'),default='referenced-constants')
     for name,default in [('clang','clang-18'),('llc','llc-18'),('objdump','llvm-objdump-18'),('clang-format','clang-format-18'),('opt','opt-18'),('libclang','/usr/lib/llvm-18/lib/libclang.so.1'),('plugin',str(ROOT/'build/PatchIR.so'))]:
-        p.add_argument('--'+name,default=default)
-    p.add_argument('--view',choices=('model','native'),default='model')
+        if llvm_only and name=='plugin':p.set_defaults(plugin=None)
+        else:p.add_argument('--'+name,default=default)
+    if llvm_only:p.set_defaults(view=None,patchir_profile='full')
+    else:
+        p.add_argument('--view',choices=('model','native'),default='model')
+        p.add_argument('--patchir-profile',choices=('full','lite'),default='full')
     p.add_argument('--assembly-mode',choices=('function-only',),default='function-only')
-    p.add_argument('--export-profile',choices=('training-minimal',),default='training-minimal')
-    p.add_argument('--cohort',choices=('common',),default='common')
+    if llvm_only:p.set_defaults(export_profile='full-llvm',cohort='source-asm',llvm_only=True)
+    else:
+        p.add_argument('--export-profile',choices=('training-minimal',),default='training-minimal')
+        p.add_argument('--cohort',choices=('common',),default='common')
     p.add_argument('--progress',action=argparse.BooleanOptionalAction,default=True)
+    if llvm_only:
+        p.add_argument('--resume-build-code-change',action='store_true',
+                       help='explicitly accept a code-only change before downstream stages, retaining old identity in history')
     p.add_argument('--resume',action='store_true');p.add_argument('--dry-run',action='store_true',help='read-only preflight and frozen plan; do not create workspaces')
     return p
 
 
-def main(argv=None):
-    p=parser();a=p.parse_args(argv)
+def main(argv=None, llvm_only=False):
+    p=parser(llvm_only);a=p.parse_args(argv)
+    if a.patchir_profile=='lite' and a.view!='model':p.error('PatchIR-Lite requires --view model')
     for key in ('batch_size','batch_processes','build_jobs','inner_jobs','normalize_jobs','patchir_jobs','timeout','max_module_mb','global_build_jobs','global_normalize_jobs','global_patchir_jobs'):
         if getattr(a,key)<1:p.error(key+' must be positive')
     if a.limit_commits<0 or a.limit_pairs<0:p.error('sample limits must be nonnegative')
     if a.retry_failed and not a.resume:p.error('--retry-failed requires --resume')
+    if getattr(a,'resume_build_code_change',False) and not a.resume:p.error('--resume-build-code-change requires --resume')
     if not a.opts or any(x not in ('0','1','2','3') for x in a.opts.split(',')) or len(set(a.opts.split(',')))!=len(a.opts.split(',')):
         p.error('--opts must be unique comma-separated levels 0,1,2,3')
     # Normalize paths before freezing identity and starting spawn workers.
     for key in ('patchdec_root','git_root','base_config','work_root','out','plugin','libclang'):
-        setattr(a,key,str(Path(getattr(a,key)).resolve()))
+        if getattr(a,key) is not None:setattr(a,key,str(Path(getattr(a,key)).resolve()))
     try:return generate(a)
     except (ValueError,RuntimeError,OSError,subprocess.SubprocessError) as e:
         print(str(e),file=sys.stderr);return 1

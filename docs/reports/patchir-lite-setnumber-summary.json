@@ -1,0 +1,3913 @@
+{
+  "schema": "patchir-profile-comparison-v1",
+  "tokenizer": {
+    "path": "/home/jiang/share/model/Qwen2.5-Coder-14B/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "add_special_tokens": false
+  },
+  "counts": {
+    "full_samples": 4,
+    "lite_samples": 4,
+    "common_samples": 4,
+    "independent_patches": 1,
+    "compilation_variants": 4,
+    "by_optimization": {
+      "O1": 1,
+      "O2": 1,
+      "O0": 1,
+      "O3": 1
+    },
+    "by_project": {
+      "cjson": 4
+    },
+    "lite_empty_patches": 0,
+    "attribute_only_changes_disappeared": 0,
+    "projection_failures": 0,
+    "source_projection_failures": 0,
+    "label_conflicts_by_task": {
+      "asm_to_c": 0,
+      "asm_to_patchir": 0,
+      "patchir_to_c": 0,
+      "asm_and_patchir_to_c": 0,
+      "asm_to_patchir_and_c": 0
+    },
+    "label_conflict_groups_by_task": {
+      "asm_to_c": 0,
+      "asm_to_patchir": 0,
+      "patchir_to_c": 0,
+      "asm_and_patchir_to_c": 0,
+      "asm_to_patchir_and_c": 0
+    },
+    "attribute_diff_changed_line_reduction": 6
+  },
+  "overall": {
+    "before_lines": {
+      "full": {
+        "mean": 19.75,
+        "median": 18.0,
+        "p90": 22.900000000000002,
+        "p95": 23.949999999999996,
+        "p99": 24.79,
+        "max": 25
+      },
+      "lite": {
+        "mean": 19.75,
+        "median": 18.0,
+        "p90": 22.900000000000002,
+        "p95": 23.949999999999996,
+        "p99": 24.79,
+        "max": 25
+      },
+      "total_full": 79,
+      "total_lite": 79,
+      "weighted_reduction": 0.0,
+      "reduction": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      }
+    },
+    "before_characters": {
+      "full": {
+        "mean": 562.25,
+        "median": 550.0,
+        "p90": 584.3,
+        "p95": 591.65,
+        "p99": 597.53,
+        "max": 599
+      },
+      "lite": {
+        "mean": 526.25,
+        "median": 502.0,
+        "p90": 569.9,
+        "p95": 584.4499999999999,
+        "p99": 596.0899999999999,
+        "max": 599
+      },
+      "total_full": 2249,
+      "total_lite": 2105,
+      "weighted_reduction": 0.06402845709204091,
+      "reduction": {
+        "mean": 0.06545454545454546,
+        "median": 0.08727272727272728,
+        "p90": 0.08727272727272728,
+        "p95": 0.08727272727272728,
+        "p99": 0.08727272727272728,
+        "max": 0.08727272727272728
+      }
+    },
+    "before_tokens": {
+      "full": {
+        "mean": 308.75,
+        "median": 299.0,
+        "p90": 326.3,
+        "p95": 332.15,
+        "p99": 336.83,
+        "max": 338
+      },
+      "lite": {
+        "mean": 302,
+        "median": 290.0,
+        "p90": 323.6,
+        "p95": 330.79999999999995,
+        "p99": 336.56,
+        "max": 338
+      },
+      "total_full": 1235,
+      "total_lite": 1208,
+      "weighted_reduction": 0.02186234817813765,
+      "reduction": {
+        "mean": 0.0225752508361204,
+        "median": 0.030100334448160536,
+        "p90": 0.030100334448160536,
+        "p95": 0.030100334448160536,
+        "p99": 0.030100334448160536,
+        "max": 0.030100334448160536
+      }
+    },
+    "after_lines": {
+      "full": {
+        "mean": 24.75,
+        "median": 23.0,
+        "p90": 27.900000000000002,
+        "p95": 28.949999999999996,
+        "p99": 29.79,
+        "max": 30
+      },
+      "lite": {
+        "mean": 24.75,
+        "median": 23.0,
+        "p90": 27.900000000000002,
+        "p95": 28.949999999999996,
+        "p99": 29.79,
+        "max": 30
+      },
+      "total_full": 99,
+      "total_lite": 99,
+      "weighted_reduction": 0.0,
+      "reduction": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      }
+    },
+    "after_characters": {
+      "full": {
+        "mean": 676,
+        "median": 659.0,
+        "p90": 706.6,
+        "p95": 716.8,
+        "p99": 724.96,
+        "max": 727
+      },
+      "lite": {
+        "mean": 654.25,
+        "median": 630.0,
+        "p90": 697.9,
+        "p95": 712.4499999999999,
+        "p99": 724.0899999999999,
+        "max": 727
+      },
+      "total_full": 2704,
+      "total_lite": 2617,
+      "weighted_reduction": 0.03217455621301775,
+      "reduction": {
+        "mean": 0.033004552352048556,
+        "median": 0.04400606980273141,
+        "p90": 0.04400606980273141,
+        "p95": 0.04400606980273141,
+        "p99": 0.04400606980273141,
+        "max": 0.04400606980273141
+      }
+    },
+    "after_tokens": {
+      "full": {
+        "mean": 375.5,
+        "median": 365.0,
+        "p90": 394.4,
+        "p95": 400.7,
+        "p99": 405.74,
+        "max": 407
+      },
+      "lite": {
+        "mean": 371,
+        "median": 359.0,
+        "p90": 392.6,
+        "p95": 399.79999999999995,
+        "p99": 405.56,
+        "max": 407
+      },
+      "total_full": 1502,
+      "total_lite": 1484,
+      "weighted_reduction": 0.011984021304926764,
+      "reduction": {
+        "mean": 0.01232876712328767,
+        "median": 0.01643835616438356,
+        "p90": 0.01643835616438356,
+        "p95": 0.01643835616438356,
+        "p99": 0.01643835616438356,
+        "max": 0.01643835616438356
+      }
+    },
+    "diff_lines": {
+      "full": {
+        "mean": 25.5,
+        "median": 24.0,
+        "p90": 28.200000000000003,
+        "p95": 29.099999999999998,
+        "p99": 29.82,
+        "max": 30
+      },
+      "lite": {
+        "mean": 24.75,
+        "median": 23.0,
+        "p90": 27.900000000000002,
+        "p95": 28.949999999999996,
+        "p99": 29.79,
+        "max": 30
+      },
+      "total_full": 102,
+      "total_lite": 99,
+      "weighted_reduction": 0.029411764705882353,
+      "reduction": {
+        "mean": 0.03125,
+        "median": 0.041666666666666664,
+        "p90": 0.041666666666666664,
+        "p95": 0.041666666666666664,
+        "p99": 0.041666666666666664,
+        "max": 0.041666666666666664
+      }
+    },
+    "diff_characters": {
+      "full": {
+        "mean": 770.5,
+        "median": 775.0,
+        "p90": 775.0,
+        "p95": 775.0,
+        "p99": 775.0,
+        "max": 775
+      },
+      "lite": {
+        "mean": 679,
+        "median": 653.0,
+        "p90": 725.8,
+        "p95": 741.4,
+        "p99": 753.88,
+        "max": 757
+      },
+      "total_full": 3082,
+      "total_lite": 2716,
+      "weighted_reduction": 0.11875405580791694,
+      "reduction": {
+        "mean": 0.11806451612903225,
+        "median": 0.15741935483870967,
+        "p90": 0.15741935483870967,
+        "p95": 0.15741935483870967,
+        "p99": 0.15741935483870967,
+        "max": 0.15741935483870967
+      }
+    },
+    "diff_tokens": {
+      "full": {
+        "mean": 400.75,
+        "median": 397.0,
+        "p90": 407.5,
+        "p95": 409.75,
+        "p99": 411.55,
+        "max": 412
+      },
+      "lite": {
+        "mean": 376,
+        "median": 364.0,
+        "p90": 397.6,
+        "p95": 404.79999999999995,
+        "p99": 410.56,
+        "max": 412
+      },
+      "total_full": 1603,
+      "total_lite": 1504,
+      "weighted_reduction": 0.061759201497192766,
+      "reduction": {
+        "mean": 0.062342569269521406,
+        "median": 0.08312342569269521,
+        "p90": 0.08312342569269521,
+        "p95": 0.08312342569269521,
+        "p99": 0.08312342569269521,
+        "max": 0.08312342569269521
+      }
+    },
+    "diff_changed_lines": {
+      "full": {
+        "mean": 6.5,
+        "median": 7.0,
+        "p90": 7.0,
+        "p95": 7.0,
+        "p99": 7.0,
+        "max": 7
+      },
+      "lite": {
+        "mean": 5,
+        "median": 5.0,
+        "p90": 5.0,
+        "p95": 5.0,
+        "p99": 5.0,
+        "max": 5
+      },
+      "total_full": 26,
+      "total_lite": 20,
+      "weighted_reduction": 0.23076923076923078,
+      "reduction": {
+        "mean": 0.21428571428571427,
+        "median": 0.2857142857142857,
+        "p90": 0.2857142857142857,
+        "p95": 0.2857142857142857,
+        "p99": 0.2857142857142857,
+        "max": 0.2857142857142857
+      }
+    }
+  },
+  "by_optimization": {
+    "O0": {
+      "before_lines": {
+        "full": {
+          "mean": 25,
+          "median": 25,
+          "p90": 25.0,
+          "p95": 25.0,
+          "p99": 25.0,
+          "max": 25
+        },
+        "lite": {
+          "mean": 25,
+          "median": 25,
+          "p90": 25.0,
+          "p95": 25.0,
+          "p99": 25.0,
+          "max": 25
+        },
+        "total_full": 25,
+        "total_lite": 25,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "before_characters": {
+        "full": {
+          "mean": 599,
+          "median": 599,
+          "p90": 599.0,
+          "p95": 599.0,
+          "p99": 599.0,
+          "max": 599
+        },
+        "lite": {
+          "mean": 599,
+          "median": 599,
+          "p90": 599.0,
+          "p95": 599.0,
+          "p99": 599.0,
+          "max": 599
+        },
+        "total_full": 599,
+        "total_lite": 599,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "before_tokens": {
+        "full": {
+          "mean": 338,
+          "median": 338,
+          "p90": 338.0,
+          "p95": 338.0,
+          "p99": 338.0,
+          "max": 338
+        },
+        "lite": {
+          "mean": 338,
+          "median": 338,
+          "p90": 338.0,
+          "p95": 338.0,
+          "p99": 338.0,
+          "max": 338
+        },
+        "total_full": 338,
+        "total_lite": 338,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "after_lines": {
+        "full": {
+          "mean": 30,
+          "median": 30,
+          "p90": 30.0,
+          "p95": 30.0,
+          "p99": 30.0,
+          "max": 30
+        },
+        "lite": {
+          "mean": 30,
+          "median": 30,
+          "p90": 30.0,
+          "p95": 30.0,
+          "p99": 30.0,
+          "max": 30
+        },
+        "total_full": 30,
+        "total_lite": 30,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "after_characters": {
+        "full": {
+          "mean": 727,
+          "median": 727,
+          "p90": 727.0,
+          "p95": 727.0,
+          "p99": 727.0,
+          "max": 727
+        },
+        "lite": {
+          "mean": 727,
+          "median": 727,
+          "p90": 727.0,
+          "p95": 727.0,
+          "p99": 727.0,
+          "max": 727
+        },
+        "total_full": 727,
+        "total_lite": 727,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "after_tokens": {
+        "full": {
+          "mean": 407,
+          "median": 407,
+          "p90": 407.0,
+          "p95": 407.0,
+          "p99": 407.0,
+          "max": 407
+        },
+        "lite": {
+          "mean": 407,
+          "median": 407,
+          "p90": 407.0,
+          "p95": 407.0,
+          "p99": 407.0,
+          "max": 407
+        },
+        "total_full": 407,
+        "total_lite": 407,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "diff_lines": {
+        "full": {
+          "mean": 30,
+          "median": 30,
+          "p90": 30.0,
+          "p95": 30.0,
+          "p99": 30.0,
+          "max": 30
+        },
+        "lite": {
+          "mean": 30,
+          "median": 30,
+          "p90": 30.0,
+          "p95": 30.0,
+          "p99": 30.0,
+          "max": 30
+        },
+        "total_full": 30,
+        "total_lite": 30,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "diff_characters": {
+        "full": {
+          "mean": 757,
+          "median": 757,
+          "p90": 757.0,
+          "p95": 757.0,
+          "p99": 757.0,
+          "max": 757
+        },
+        "lite": {
+          "mean": 757,
+          "median": 757,
+          "p90": 757.0,
+          "p95": 757.0,
+          "p99": 757.0,
+          "max": 757
+        },
+        "total_full": 757,
+        "total_lite": 757,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "diff_tokens": {
+        "full": {
+          "mean": 412,
+          "median": 412,
+          "p90": 412.0,
+          "p95": 412.0,
+          "p99": 412.0,
+          "max": 412
+        },
+        "lite": {
+          "mean": 412,
+          "median": 412,
+          "p90": 412.0,
+          "p95": 412.0,
+          "p99": 412.0,
+          "max": 412
+        },
+        "total_full": 412,
+        "total_lite": 412,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "diff_changed_lines": {
+        "full": {
+          "mean": 5,
+          "median": 5,
+          "p90": 5.0,
+          "p95": 5.0,
+          "p99": 5.0,
+          "max": 5
+        },
+        "lite": {
+          "mean": 5,
+          "median": 5,
+          "p90": 5.0,
+          "p95": 5.0,
+          "p99": 5.0,
+          "max": 5
+        },
+        "total_full": 5,
+        "total_lite": 5,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "O1": {
+      "before_lines": {
+        "full": {
+          "mean": 18,
+          "median": 18,
+          "p90": 18.0,
+          "p95": 18.0,
+          "p99": 18.0,
+          "max": 18
+        },
+        "lite": {
+          "mean": 18,
+          "median": 18,
+          "p90": 18.0,
+          "p95": 18.0,
+          "p99": 18.0,
+          "max": 18
+        },
+        "total_full": 18,
+        "total_lite": 18,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "before_characters": {
+        "full": {
+          "mean": 550,
+          "median": 550,
+          "p90": 550.0,
+          "p95": 550.0,
+          "p99": 550.0,
+          "max": 550
+        },
+        "lite": {
+          "mean": 502,
+          "median": 502,
+          "p90": 502.0,
+          "p95": 502.0,
+          "p99": 502.0,
+          "max": 502
+        },
+        "total_full": 550,
+        "total_lite": 502,
+        "weighted_reduction": 0.08727272727272728,
+        "reduction": {
+          "mean": 0.08727272727272728,
+          "median": 0.08727272727272728,
+          "p90": 0.08727272727272728,
+          "p95": 0.08727272727272728,
+          "p99": 0.08727272727272728,
+          "max": 0.08727272727272728
+        }
+      },
+      "before_tokens": {
+        "full": {
+          "mean": 299,
+          "median": 299,
+          "p90": 299.0,
+          "p95": 299.0,
+          "p99": 299.0,
+          "max": 299
+        },
+        "lite": {
+          "mean": 290,
+          "median": 290,
+          "p90": 290.0,
+          "p95": 290.0,
+          "p99": 290.0,
+          "max": 290
+        },
+        "total_full": 299,
+        "total_lite": 290,
+        "weighted_reduction": 0.030100334448160536,
+        "reduction": {
+          "mean": 0.030100334448160536,
+          "median": 0.030100334448160536,
+          "p90": 0.030100334448160536,
+          "p95": 0.030100334448160536,
+          "p99": 0.030100334448160536,
+          "max": 0.030100334448160536
+        }
+      },
+      "after_lines": {
+        "full": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "lite": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "total_full": 23,
+        "total_lite": 23,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "after_characters": {
+        "full": {
+          "mean": 659,
+          "median": 659,
+          "p90": 659.0,
+          "p95": 659.0,
+          "p99": 659.0,
+          "max": 659
+        },
+        "lite": {
+          "mean": 630,
+          "median": 630,
+          "p90": 630.0,
+          "p95": 630.0,
+          "p99": 630.0,
+          "max": 630
+        },
+        "total_full": 659,
+        "total_lite": 630,
+        "weighted_reduction": 0.04400606980273141,
+        "reduction": {
+          "mean": 0.04400606980273141,
+          "median": 0.04400606980273141,
+          "p90": 0.04400606980273141,
+          "p95": 0.04400606980273141,
+          "p99": 0.04400606980273141,
+          "max": 0.04400606980273141
+        }
+      },
+      "after_tokens": {
+        "full": {
+          "mean": 365,
+          "median": 365,
+          "p90": 365.0,
+          "p95": 365.0,
+          "p99": 365.0,
+          "max": 365
+        },
+        "lite": {
+          "mean": 359,
+          "median": 359,
+          "p90": 359.0,
+          "p95": 359.0,
+          "p99": 359.0,
+          "max": 359
+        },
+        "total_full": 365,
+        "total_lite": 359,
+        "weighted_reduction": 0.01643835616438356,
+        "reduction": {
+          "mean": 0.01643835616438356,
+          "median": 0.01643835616438356,
+          "p90": 0.01643835616438356,
+          "p95": 0.01643835616438356,
+          "p99": 0.01643835616438356,
+          "max": 0.01643835616438356
+        }
+      },
+      "diff_lines": {
+        "full": {
+          "mean": 24,
+          "median": 24,
+          "p90": 24.0,
+          "p95": 24.0,
+          "p99": 24.0,
+          "max": 24
+        },
+        "lite": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "total_full": 24,
+        "total_lite": 23,
+        "weighted_reduction": 0.041666666666666664,
+        "reduction": {
+          "mean": 0.041666666666666664,
+          "median": 0.041666666666666664,
+          "p90": 0.041666666666666664,
+          "p95": 0.041666666666666664,
+          "p99": 0.041666666666666664,
+          "max": 0.041666666666666664
+        }
+      },
+      "diff_characters": {
+        "full": {
+          "mean": 775,
+          "median": 775,
+          "p90": 775.0,
+          "p95": 775.0,
+          "p99": 775.0,
+          "max": 775
+        },
+        "lite": {
+          "mean": 653,
+          "median": 653,
+          "p90": 653.0,
+          "p95": 653.0,
+          "p99": 653.0,
+          "max": 653
+        },
+        "total_full": 775,
+        "total_lite": 653,
+        "weighted_reduction": 0.15741935483870967,
+        "reduction": {
+          "mean": 0.15741935483870967,
+          "median": 0.15741935483870967,
+          "p90": 0.15741935483870967,
+          "p95": 0.15741935483870967,
+          "p99": 0.15741935483870967,
+          "max": 0.15741935483870967
+        }
+      },
+      "diff_tokens": {
+        "full": {
+          "mean": 397,
+          "median": 397,
+          "p90": 397.0,
+          "p95": 397.0,
+          "p99": 397.0,
+          "max": 397
+        },
+        "lite": {
+          "mean": 364,
+          "median": 364,
+          "p90": 364.0,
+          "p95": 364.0,
+          "p99": 364.0,
+          "max": 364
+        },
+        "total_full": 397,
+        "total_lite": 364,
+        "weighted_reduction": 0.08312342569269521,
+        "reduction": {
+          "mean": 0.08312342569269521,
+          "median": 0.08312342569269521,
+          "p90": 0.08312342569269521,
+          "p95": 0.08312342569269521,
+          "p99": 0.08312342569269521,
+          "max": 0.08312342569269521
+        }
+      },
+      "diff_changed_lines": {
+        "full": {
+          "mean": 7,
+          "median": 7,
+          "p90": 7.0,
+          "p95": 7.0,
+          "p99": 7.0,
+          "max": 7
+        },
+        "lite": {
+          "mean": 5,
+          "median": 5,
+          "p90": 5.0,
+          "p95": 5.0,
+          "p99": 5.0,
+          "max": 5
+        },
+        "total_full": 7,
+        "total_lite": 5,
+        "weighted_reduction": 0.2857142857142857,
+        "reduction": {
+          "mean": 0.2857142857142857,
+          "median": 0.2857142857142857,
+          "p90": 0.2857142857142857,
+          "p95": 0.2857142857142857,
+          "p99": 0.2857142857142857,
+          "max": 0.2857142857142857
+        }
+      }
+    },
+    "O2": {
+      "before_lines": {
+        "full": {
+          "mean": 18,
+          "median": 18,
+          "p90": 18.0,
+          "p95": 18.0,
+          "p99": 18.0,
+          "max": 18
+        },
+        "lite": {
+          "mean": 18,
+          "median": 18,
+          "p90": 18.0,
+          "p95": 18.0,
+          "p99": 18.0,
+          "max": 18
+        },
+        "total_full": 18,
+        "total_lite": 18,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "before_characters": {
+        "full": {
+          "mean": 550,
+          "median": 550,
+          "p90": 550.0,
+          "p95": 550.0,
+          "p99": 550.0,
+          "max": 550
+        },
+        "lite": {
+          "mean": 502,
+          "median": 502,
+          "p90": 502.0,
+          "p95": 502.0,
+          "p99": 502.0,
+          "max": 502
+        },
+        "total_full": 550,
+        "total_lite": 502,
+        "weighted_reduction": 0.08727272727272728,
+        "reduction": {
+          "mean": 0.08727272727272728,
+          "median": 0.08727272727272728,
+          "p90": 0.08727272727272728,
+          "p95": 0.08727272727272728,
+          "p99": 0.08727272727272728,
+          "max": 0.08727272727272728
+        }
+      },
+      "before_tokens": {
+        "full": {
+          "mean": 299,
+          "median": 299,
+          "p90": 299.0,
+          "p95": 299.0,
+          "p99": 299.0,
+          "max": 299
+        },
+        "lite": {
+          "mean": 290,
+          "median": 290,
+          "p90": 290.0,
+          "p95": 290.0,
+          "p99": 290.0,
+          "max": 290
+        },
+        "total_full": 299,
+        "total_lite": 290,
+        "weighted_reduction": 0.030100334448160536,
+        "reduction": {
+          "mean": 0.030100334448160536,
+          "median": 0.030100334448160536,
+          "p90": 0.030100334448160536,
+          "p95": 0.030100334448160536,
+          "p99": 0.030100334448160536,
+          "max": 0.030100334448160536
+        }
+      },
+      "after_lines": {
+        "full": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "lite": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "total_full": 23,
+        "total_lite": 23,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "after_characters": {
+        "full": {
+          "mean": 659,
+          "median": 659,
+          "p90": 659.0,
+          "p95": 659.0,
+          "p99": 659.0,
+          "max": 659
+        },
+        "lite": {
+          "mean": 630,
+          "median": 630,
+          "p90": 630.0,
+          "p95": 630.0,
+          "p99": 630.0,
+          "max": 630
+        },
+        "total_full": 659,
+        "total_lite": 630,
+        "weighted_reduction": 0.04400606980273141,
+        "reduction": {
+          "mean": 0.04400606980273141,
+          "median": 0.04400606980273141,
+          "p90": 0.04400606980273141,
+          "p95": 0.04400606980273141,
+          "p99": 0.04400606980273141,
+          "max": 0.04400606980273141
+        }
+      },
+      "after_tokens": {
+        "full": {
+          "mean": 365,
+          "median": 365,
+          "p90": 365.0,
+          "p95": 365.0,
+          "p99": 365.0,
+          "max": 365
+        },
+        "lite": {
+          "mean": 359,
+          "median": 359,
+          "p90": 359.0,
+          "p95": 359.0,
+          "p99": 359.0,
+          "max": 359
+        },
+        "total_full": 365,
+        "total_lite": 359,
+        "weighted_reduction": 0.01643835616438356,
+        "reduction": {
+          "mean": 0.01643835616438356,
+          "median": 0.01643835616438356,
+          "p90": 0.01643835616438356,
+          "p95": 0.01643835616438356,
+          "p99": 0.01643835616438356,
+          "max": 0.01643835616438356
+        }
+      },
+      "diff_lines": {
+        "full": {
+          "mean": 24,
+          "median": 24,
+          "p90": 24.0,
+          "p95": 24.0,
+          "p99": 24.0,
+          "max": 24
+        },
+        "lite": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "total_full": 24,
+        "total_lite": 23,
+        "weighted_reduction": 0.041666666666666664,
+        "reduction": {
+          "mean": 0.041666666666666664,
+          "median": 0.041666666666666664,
+          "p90": 0.041666666666666664,
+          "p95": 0.041666666666666664,
+          "p99": 0.041666666666666664,
+          "max": 0.041666666666666664
+        }
+      },
+      "diff_characters": {
+        "full": {
+          "mean": 775,
+          "median": 775,
+          "p90": 775.0,
+          "p95": 775.0,
+          "p99": 775.0,
+          "max": 775
+        },
+        "lite": {
+          "mean": 653,
+          "median": 653,
+          "p90": 653.0,
+          "p95": 653.0,
+          "p99": 653.0,
+          "max": 653
+        },
+        "total_full": 775,
+        "total_lite": 653,
+        "weighted_reduction": 0.15741935483870967,
+        "reduction": {
+          "mean": 0.15741935483870967,
+          "median": 0.15741935483870967,
+          "p90": 0.15741935483870967,
+          "p95": 0.15741935483870967,
+          "p99": 0.15741935483870967,
+          "max": 0.15741935483870967
+        }
+      },
+      "diff_tokens": {
+        "full": {
+          "mean": 397,
+          "median": 397,
+          "p90": 397.0,
+          "p95": 397.0,
+          "p99": 397.0,
+          "max": 397
+        },
+        "lite": {
+          "mean": 364,
+          "median": 364,
+          "p90": 364.0,
+          "p95": 364.0,
+          "p99": 364.0,
+          "max": 364
+        },
+        "total_full": 397,
+        "total_lite": 364,
+        "weighted_reduction": 0.08312342569269521,
+        "reduction": {
+          "mean": 0.08312342569269521,
+          "median": 0.08312342569269521,
+          "p90": 0.08312342569269521,
+          "p95": 0.08312342569269521,
+          "p99": 0.08312342569269521,
+          "max": 0.08312342569269521
+        }
+      },
+      "diff_changed_lines": {
+        "full": {
+          "mean": 7,
+          "median": 7,
+          "p90": 7.0,
+          "p95": 7.0,
+          "p99": 7.0,
+          "max": 7
+        },
+        "lite": {
+          "mean": 5,
+          "median": 5,
+          "p90": 5.0,
+          "p95": 5.0,
+          "p99": 5.0,
+          "max": 5
+        },
+        "total_full": 7,
+        "total_lite": 5,
+        "weighted_reduction": 0.2857142857142857,
+        "reduction": {
+          "mean": 0.2857142857142857,
+          "median": 0.2857142857142857,
+          "p90": 0.2857142857142857,
+          "p95": 0.2857142857142857,
+          "p99": 0.2857142857142857,
+          "max": 0.2857142857142857
+        }
+      }
+    },
+    "O3": {
+      "before_lines": {
+        "full": {
+          "mean": 18,
+          "median": 18,
+          "p90": 18.0,
+          "p95": 18.0,
+          "p99": 18.0,
+          "max": 18
+        },
+        "lite": {
+          "mean": 18,
+          "median": 18,
+          "p90": 18.0,
+          "p95": 18.0,
+          "p99": 18.0,
+          "max": 18
+        },
+        "total_full": 18,
+        "total_lite": 18,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "before_characters": {
+        "full": {
+          "mean": 550,
+          "median": 550,
+          "p90": 550.0,
+          "p95": 550.0,
+          "p99": 550.0,
+          "max": 550
+        },
+        "lite": {
+          "mean": 502,
+          "median": 502,
+          "p90": 502.0,
+          "p95": 502.0,
+          "p99": 502.0,
+          "max": 502
+        },
+        "total_full": 550,
+        "total_lite": 502,
+        "weighted_reduction": 0.08727272727272728,
+        "reduction": {
+          "mean": 0.08727272727272728,
+          "median": 0.08727272727272728,
+          "p90": 0.08727272727272728,
+          "p95": 0.08727272727272728,
+          "p99": 0.08727272727272728,
+          "max": 0.08727272727272728
+        }
+      },
+      "before_tokens": {
+        "full": {
+          "mean": 299,
+          "median": 299,
+          "p90": 299.0,
+          "p95": 299.0,
+          "p99": 299.0,
+          "max": 299
+        },
+        "lite": {
+          "mean": 290,
+          "median": 290,
+          "p90": 290.0,
+          "p95": 290.0,
+          "p99": 290.0,
+          "max": 290
+        },
+        "total_full": 299,
+        "total_lite": 290,
+        "weighted_reduction": 0.030100334448160536,
+        "reduction": {
+          "mean": 0.030100334448160536,
+          "median": 0.030100334448160536,
+          "p90": 0.030100334448160536,
+          "p95": 0.030100334448160536,
+          "p99": 0.030100334448160536,
+          "max": 0.030100334448160536
+        }
+      },
+      "after_lines": {
+        "full": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "lite": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "total_full": 23,
+        "total_lite": 23,
+        "weighted_reduction": 0.0,
+        "reduction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0
+        }
+      },
+      "after_characters": {
+        "full": {
+          "mean": 659,
+          "median": 659,
+          "p90": 659.0,
+          "p95": 659.0,
+          "p99": 659.0,
+          "max": 659
+        },
+        "lite": {
+          "mean": 630,
+          "median": 630,
+          "p90": 630.0,
+          "p95": 630.0,
+          "p99": 630.0,
+          "max": 630
+        },
+        "total_full": 659,
+        "total_lite": 630,
+        "weighted_reduction": 0.04400606980273141,
+        "reduction": {
+          "mean": 0.04400606980273141,
+          "median": 0.04400606980273141,
+          "p90": 0.04400606980273141,
+          "p95": 0.04400606980273141,
+          "p99": 0.04400606980273141,
+          "max": 0.04400606980273141
+        }
+      },
+      "after_tokens": {
+        "full": {
+          "mean": 365,
+          "median": 365,
+          "p90": 365.0,
+          "p95": 365.0,
+          "p99": 365.0,
+          "max": 365
+        },
+        "lite": {
+          "mean": 359,
+          "median": 359,
+          "p90": 359.0,
+          "p95": 359.0,
+          "p99": 359.0,
+          "max": 359
+        },
+        "total_full": 365,
+        "total_lite": 359,
+        "weighted_reduction": 0.01643835616438356,
+        "reduction": {
+          "mean": 0.01643835616438356,
+          "median": 0.01643835616438356,
+          "p90": 0.01643835616438356,
+          "p95": 0.01643835616438356,
+          "p99": 0.01643835616438356,
+          "max": 0.01643835616438356
+        }
+      },
+      "diff_lines": {
+        "full": {
+          "mean": 24,
+          "median": 24,
+          "p90": 24.0,
+          "p95": 24.0,
+          "p99": 24.0,
+          "max": 24
+        },
+        "lite": {
+          "mean": 23,
+          "median": 23,
+          "p90": 23.0,
+          "p95": 23.0,
+          "p99": 23.0,
+          "max": 23
+        },
+        "total_full": 24,
+        "total_lite": 23,
+        "weighted_reduction": 0.041666666666666664,
+        "reduction": {
+          "mean": 0.041666666666666664,
+          "median": 0.041666666666666664,
+          "p90": 0.041666666666666664,
+          "p95": 0.041666666666666664,
+          "p99": 0.041666666666666664,
+          "max": 0.041666666666666664
+        }
+      },
+      "diff_characters": {
+        "full": {
+          "mean": 775,
+          "median": 775,
+          "p90": 775.0,
+          "p95": 775.0,
+          "p99": 775.0,
+          "max": 775
+        },
+        "lite": {
+          "mean": 653,
+          "median": 653,
+          "p90": 653.0,
+          "p95": 653.0,
+          "p99": 653.0,
+          "max": 653
+        },
+        "total_full": 775,
+        "total_lite": 653,
+        "weighted_reduction": 0.15741935483870967,
+        "reduction": {
+          "mean": 0.15741935483870967,
+          "median": 0.15741935483870967,
+          "p90": 0.15741935483870967,
+          "p95": 0.15741935483870967,
+          "p99": 0.15741935483870967,
+          "max": 0.15741935483870967
+        }
+      },
+      "diff_tokens": {
+        "full": {
+          "mean": 397,
+          "median": 397,
+          "p90": 397.0,
+          "p95": 397.0,
+          "p99": 397.0,
+          "max": 397
+        },
+        "lite": {
+          "mean": 364,
+          "median": 364,
+          "p90": 364.0,
+          "p95": 364.0,
+          "p99": 364.0,
+          "max": 364
+        },
+        "total_full": 397,
+        "total_lite": 364,
+        "weighted_reduction": 0.08312342569269521,
+        "reduction": {
+          "mean": 0.08312342569269521,
+          "median": 0.08312342569269521,
+          "p90": 0.08312342569269521,
+          "p95": 0.08312342569269521,
+          "p99": 0.08312342569269521,
+          "max": 0.08312342569269521
+        }
+      },
+      "diff_changed_lines": {
+        "full": {
+          "mean": 7,
+          "median": 7,
+          "p90": 7.0,
+          "p95": 7.0,
+          "p99": 7.0,
+          "max": 7
+        },
+        "lite": {
+          "mean": 5,
+          "median": 5,
+          "p90": 5.0,
+          "p95": 5.0,
+          "p99": 5.0,
+          "max": 5
+        },
+        "total_full": 7,
+        "total_lite": 5,
+        "weighted_reduction": 0.2857142857142857,
+        "reduction": {
+          "mean": 0.2857142857142857,
+          "median": 0.2857142857142857,
+          "p90": 0.2857142857142857,
+          "p95": 0.2857142857142857,
+          "p99": 0.2857142857142857,
+          "max": 0.2857142857142857
+        }
+      }
+    }
+  },
+  "removed_attributes": {
+    "local_unnamed_addr": 6,
+    "nocapture": 3,
+    "returned": 3,
+    "writeonly": 6
+  },
+  "removed_attributes_by_project": {
+    "cjson": {
+      "local_unnamed_addr": 6,
+      "nocapture": 3,
+      "returned": 3,
+      "writeonly": 6
+    }
+  },
+  "removed_attributes_by_optimization": {
+    "O1": {
+      "local_unnamed_addr": 2,
+      "nocapture": 1,
+      "returned": 1,
+      "writeonly": 2
+    },
+    "O2": {
+      "local_unnamed_addr": 2,
+      "nocapture": 1,
+      "returned": 1,
+      "writeonly": 2
+    },
+    "O0": {},
+    "O3": {
+      "local_unnamed_addr": 2,
+      "nocapture": 1,
+      "returned": 1,
+      "writeonly": 2
+    }
+  },
+  "mean_removed_attributes_per_function": 2.25,
+  "task_quality": {
+    "asm_to_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "asm_to_patchir": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "patchir_to_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "asm_and_patchir_to_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "asm_to_patchir_and_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    }
+  },
+  "full_task_quality": {
+    "asm_to_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "asm_to_patchir": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "patchir_to_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "asm_and_patchir_to_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    },
+    "asm_to_patchir_and_c": {
+      "conflict_groups": 0,
+      "cross_split_groups": 0,
+      "eligible_sample_ids": [
+        "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+        "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+        "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+        "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+      ],
+      "rejected": {}
+    }
+  },
+  "paired_common_sample_ids_by_task": {
+    "asm_to_c": [
+      "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+      "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+      "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+      "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+    ],
+    "asm_to_patchir": [
+      "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+      "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+      "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+      "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+    ],
+    "patchir_to_c": [
+      "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+      "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+      "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+      "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+    ],
+    "asm_and_patchir_to_c": [
+      "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+      "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+      "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+      "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+    ],
+    "asm_to_patchir_and_c": [
+      "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+      "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+      "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+      "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14"
+    ]
+  },
+  "structural_failures": [],
+  "samples": [
+    {
+      "sample_id": "26ae104861bc78ea7915a98cc7fb932c822fa767ffcbd0a652115c183b7f9aa1",
+      "project": "cjson",
+      "patch_id": "50b5ab5bfcd5778fc9ae9c6a2ec92a052237f7167b034f59180e1327e7732c2e",
+      "optimization": "O1",
+      "split": "train",
+      "metrics": {
+        "before_lines": {
+          "full": 18,
+          "lite": 18
+        },
+        "before_characters": {
+          "full": 550,
+          "lite": 502
+        },
+        "before_tokens": {
+          "full": 299,
+          "lite": 290
+        },
+        "after_lines": {
+          "full": 23,
+          "lite": 23
+        },
+        "after_characters": {
+          "full": 659,
+          "lite": 630
+        },
+        "after_tokens": {
+          "full": 365,
+          "lite": 359
+        },
+        "diff_lines": {
+          "full": 24,
+          "lite": 23
+        },
+        "diff_characters": {
+          "full": 775,
+          "lite": 653
+        },
+        "diff_tokens": {
+          "full": 397,
+          "lite": 364
+        },
+        "diff_changed_lines": {
+          "full": 7,
+          "lite": 5
+        }
+      },
+      "structural_audits": {
+        "before": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {
+            "local_unnamed_addr": 1,
+            "nocapture": 1,
+            "returned": 1,
+            "writeonly": 1
+          },
+          "removed_attribute_count": 4,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "057ee9fe02508d1348736ef7f7ca23d9d1854cff18dcb2f2eef6f1770058e14c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%r3": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "bce88c1a3f8a826af64d8988630e2e429b6ed22fd9ee367c68a6db9d7a8d3a05"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fptosi",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r3": 1
+                    },
+                    "cfg_edges": [
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [],
+                    "token_signature": "0a4d2f9baa862c5fa9f1b2e1dc1d37d5920b6b1f3512e79a52b11e5899f8d177"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 6,
+                    "opcodes": [
+                      "phi",
+                      "addr.inbounds",
+                      "store",
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0",
+                      "%v3_1",
+                      "%v3_2"
+                    ],
+                    "ssa_references": {
+                      "%a0": 2,
+                      "%a1": 2,
+                      "%r0": 1,
+                      "%r1": 1,
+                      "%r2": 1,
+                      "%v2_0": 1,
+                      "%v3_0": 1,
+                      "%v3_1": 1,
+                      "%v3_2": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [
+                      [
+                        [
+                          "2147483647",
+                          ",",
+                          "%r0"
+                        ],
+                        [
+                          "-2147483648",
+                          ",",
+                          "%r1"
+                        ],
+                        [
+                          "%v2_0",
+                          ",",
+                          "%r2"
+                        ]
+                      ]
+                    ],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v3_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v3_0",
+                        ",",
+                        "ptr",
+                        "%v3_1"
+                      ],
+                      [
+                        "%v3_2",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v3_2"
+                      ]
+                    ],
+                    "constants": [
+                      "2147483647",
+                      "40",
+                      "48"
+                    ],
+                    "token_signature": "9392a2b01f6b8fe3499887cb35c55cdbd009be79a808de420f60aeef9997f9e4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "after": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {
+            "local_unnamed_addr": 1,
+            "writeonly": 1
+          },
+          "removed_attribute_count": 2,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "new_r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "icmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%new_v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%new_r1": 1,
+                      "%new_v0_0": 1,
+                      "%r0": 1
+                    },
+                    "cfg_edges": [
+                      "%new_r1",
+                      "%r0"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "null"
+                    ],
+                    "token_signature": "494d1e9d2c29d8eae765ab0229416c85755ef097c25ef21c0c7a2226e5e6eb19"
+                  },
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "057ee9fe02508d1348736ef7f7ca23d9d1854cff18dcb2f2eef6f1770058e14c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%r3": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "bce88c1a3f8a826af64d8988630e2e429b6ed22fd9ee367c68a6db9d7a8d3a05"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fptosi",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r3": 1
+                    },
+                    "cfg_edges": [
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [],
+                    "token_signature": "0a4d2f9baa862c5fa9f1b2e1dc1d37d5920b6b1f3512e79a52b11e5899f8d177"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 6,
+                    "opcodes": [
+                      "phi",
+                      "addr.inbounds",
+                      "store",
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0",
+                      "%v3_1",
+                      "%v3_2"
+                    ],
+                    "ssa_references": {
+                      "%a0": 2,
+                      "%a1": 2,
+                      "%r0": 1,
+                      "%r1": 1,
+                      "%r2": 1,
+                      "%v2_0": 1,
+                      "%v3_0": 1,
+                      "%v3_1": 1,
+                      "%v3_2": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [
+                      [
+                        [
+                          "2147483647",
+                          ",",
+                          "%r0"
+                        ],
+                        [
+                          "-2147483648",
+                          ",",
+                          "%r1"
+                        ],
+                        [
+                          "%v2_0",
+                          ",",
+                          "%r2"
+                        ]
+                      ]
+                    ],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v3_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v3_0",
+                        ",",
+                        "ptr",
+                        "%v3_1"
+                      ],
+                      [
+                        "%v3_2",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v3_2"
+                      ]
+                    ],
+                    "constants": [
+                      "2147483647",
+                      "40",
+                      "48"
+                    ],
+                    "token_signature": "9392a2b01f6b8fe3499887cb35c55cdbd009be79a808de420f60aeef9997f9e4"
+                  },
+                  {
+                    "name": "new_r1",
+                    "instruction_count": 1,
+                    "opcodes": [
+                      "ret"
+                    ],
+                    "ssa_definitions": [],
+                    "ssa_references": {},
+                    "cfg_edges": [],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "0868b0f05f8064e4117e120534c926ac8dcedeab461977bbde1bab6e63b11de1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff_audit": {
+        "roundtrip": true,
+        "minimal": true
+      }
+    },
+    {
+      "sample_id": "78dbec687e88bd4a89f8cc5604ead446c58b0513909e9a632be2a9224796a3ba",
+      "project": "cjson",
+      "patch_id": "50b5ab5bfcd5778fc9ae9c6a2ec92a052237f7167b034f59180e1327e7732c2e",
+      "optimization": "O2",
+      "split": "train",
+      "metrics": {
+        "before_lines": {
+          "full": 18,
+          "lite": 18
+        },
+        "before_characters": {
+          "full": 550,
+          "lite": 502
+        },
+        "before_tokens": {
+          "full": 299,
+          "lite": 290
+        },
+        "after_lines": {
+          "full": 23,
+          "lite": 23
+        },
+        "after_characters": {
+          "full": 659,
+          "lite": 630
+        },
+        "after_tokens": {
+          "full": 365,
+          "lite": 359
+        },
+        "diff_lines": {
+          "full": 24,
+          "lite": 23
+        },
+        "diff_characters": {
+          "full": 775,
+          "lite": 653
+        },
+        "diff_tokens": {
+          "full": 397,
+          "lite": 364
+        },
+        "diff_changed_lines": {
+          "full": 7,
+          "lite": 5
+        }
+      },
+      "structural_audits": {
+        "before": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {
+            "local_unnamed_addr": 1,
+            "nocapture": 1,
+            "returned": 1,
+            "writeonly": 1
+          },
+          "removed_attribute_count": 4,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "057ee9fe02508d1348736ef7f7ca23d9d1854cff18dcb2f2eef6f1770058e14c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%r3": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "bce88c1a3f8a826af64d8988630e2e429b6ed22fd9ee367c68a6db9d7a8d3a05"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fptosi",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r3": 1
+                    },
+                    "cfg_edges": [
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [],
+                    "token_signature": "0a4d2f9baa862c5fa9f1b2e1dc1d37d5920b6b1f3512e79a52b11e5899f8d177"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 6,
+                    "opcodes": [
+                      "phi",
+                      "addr.inbounds",
+                      "store",
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0",
+                      "%v3_1",
+                      "%v3_2"
+                    ],
+                    "ssa_references": {
+                      "%a0": 2,
+                      "%a1": 2,
+                      "%r0": 1,
+                      "%r1": 1,
+                      "%r2": 1,
+                      "%v2_0": 1,
+                      "%v3_0": 1,
+                      "%v3_1": 1,
+                      "%v3_2": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [
+                      [
+                        [
+                          "2147483647",
+                          ",",
+                          "%r0"
+                        ],
+                        [
+                          "-2147483648",
+                          ",",
+                          "%r1"
+                        ],
+                        [
+                          "%v2_0",
+                          ",",
+                          "%r2"
+                        ]
+                      ]
+                    ],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v3_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v3_0",
+                        ",",
+                        "ptr",
+                        "%v3_1"
+                      ],
+                      [
+                        "%v3_2",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v3_2"
+                      ]
+                    ],
+                    "constants": [
+                      "2147483647",
+                      "40",
+                      "48"
+                    ],
+                    "token_signature": "9392a2b01f6b8fe3499887cb35c55cdbd009be79a808de420f60aeef9997f9e4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "after": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {
+            "local_unnamed_addr": 1,
+            "writeonly": 1
+          },
+          "removed_attribute_count": 2,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "new_r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "icmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%new_v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%new_r1": 1,
+                      "%new_v0_0": 1,
+                      "%r0": 1
+                    },
+                    "cfg_edges": [
+                      "%new_r1",
+                      "%r0"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "null"
+                    ],
+                    "token_signature": "494d1e9d2c29d8eae765ab0229416c85755ef097c25ef21c0c7a2226e5e6eb19"
+                  },
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "057ee9fe02508d1348736ef7f7ca23d9d1854cff18dcb2f2eef6f1770058e14c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%r3": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "bce88c1a3f8a826af64d8988630e2e429b6ed22fd9ee367c68a6db9d7a8d3a05"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fptosi",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r3": 1
+                    },
+                    "cfg_edges": [
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [],
+                    "token_signature": "0a4d2f9baa862c5fa9f1b2e1dc1d37d5920b6b1f3512e79a52b11e5899f8d177"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 6,
+                    "opcodes": [
+                      "phi",
+                      "addr.inbounds",
+                      "store",
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0",
+                      "%v3_1",
+                      "%v3_2"
+                    ],
+                    "ssa_references": {
+                      "%a0": 2,
+                      "%a1": 2,
+                      "%r0": 1,
+                      "%r1": 1,
+                      "%r2": 1,
+                      "%v2_0": 1,
+                      "%v3_0": 1,
+                      "%v3_1": 1,
+                      "%v3_2": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [
+                      [
+                        [
+                          "2147483647",
+                          ",",
+                          "%r0"
+                        ],
+                        [
+                          "-2147483648",
+                          ",",
+                          "%r1"
+                        ],
+                        [
+                          "%v2_0",
+                          ",",
+                          "%r2"
+                        ]
+                      ]
+                    ],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v3_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v3_0",
+                        ",",
+                        "ptr",
+                        "%v3_1"
+                      ],
+                      [
+                        "%v3_2",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v3_2"
+                      ]
+                    ],
+                    "constants": [
+                      "2147483647",
+                      "40",
+                      "48"
+                    ],
+                    "token_signature": "9392a2b01f6b8fe3499887cb35c55cdbd009be79a808de420f60aeef9997f9e4"
+                  },
+                  {
+                    "name": "new_r1",
+                    "instruction_count": 1,
+                    "opcodes": [
+                      "ret"
+                    ],
+                    "ssa_definitions": [],
+                    "ssa_references": {},
+                    "cfg_edges": [],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "0868b0f05f8064e4117e120534c926ac8dcedeab461977bbde1bab6e63b11de1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff_audit": {
+        "roundtrip": true,
+        "minimal": true
+      }
+    },
+    {
+      "sample_id": "f35843c67d16a78bb9f220f632d618da059a57e95e078ca33e292fabf3d959e5",
+      "project": "cjson",
+      "patch_id": "50b5ab5bfcd5778fc9ae9c6a2ec92a052237f7167b034f59180e1327e7732c2e",
+      "optimization": "O0",
+      "split": "train",
+      "metrics": {
+        "before_lines": {
+          "full": 25,
+          "lite": 25
+        },
+        "before_characters": {
+          "full": 599,
+          "lite": 599
+        },
+        "before_tokens": {
+          "full": 338,
+          "lite": 338
+        },
+        "after_lines": {
+          "full": 30,
+          "lite": 30
+        },
+        "after_characters": {
+          "full": 727,
+          "lite": 727
+        },
+        "after_tokens": {
+          "full": 407,
+          "lite": 407
+        },
+        "diff_lines": {
+          "full": 30,
+          "lite": 30
+        },
+        "diff_characters": {
+          "full": 757,
+          "lite": 757
+        },
+        "diff_tokens": {
+          "full": 412,
+          "lite": 412
+        },
+        "diff_changed_lines": {
+          "full": 5,
+          "lite": 5
+        }
+      },
+      "structural_audits": {
+        "before": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {},
+          "removed_attribute_count": 0,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "ce118560e2e4976511b0a1632ee0dbcbcd427fd178c96de1b7b69ede415d383c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 3,
+                    "opcodes": [
+                      "addr.inbounds",
+                      "store",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%r2": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v1_0",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "2147483647",
+                        ",",
+                        "ptr",
+                        "%v1_0"
+                      ]
+                    ],
+                    "constants": [
+                      "40",
+                      "2147483647"
+                    ],
+                    "token_signature": "8eb131491086cb83265be51379c0c431d446243881eb1dfc7ba7e4f4a6dc1cff"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 3,
+                    "opcodes": [
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%a1": 2,
+                      "%v2_0": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v2_0",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v2_0"
+                      ]
+                    ],
+                    "constants": [
+                      "48"
+                    ],
+                    "token_signature": "776c682348177b73892ab3fcb0dc597784664f20921cd99ae200d74030f93ee4"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r4": 1,
+                      "%r5": 1,
+                      "%v3_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r4",
+                      "%r5"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "55ac3de316b42ee41317aa3162e007c5419603ce4701a1c2ee2a458633daa7c4"
+                  },
+                  {
+                    "name": "r4",
+                    "instruction_count": 3,
+                    "opcodes": [
+                      "addr.inbounds",
+                      "store",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v4_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%r2": 1,
+                      "%v4_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v4_0",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "-2147483648",
+                        ",",
+                        "ptr",
+                        "%v4_0"
+                      ]
+                    ],
+                    "constants": [
+                      "40"
+                    ],
+                    "token_signature": "9c71d3d3b6c8627061c342bf34f35dfc5b8d453b7d41fed4ecc860c6e217fc2c"
+                  },
+                  {
+                    "name": "r5",
+                    "instruction_count": 4,
+                    "opcodes": [
+                      "fptosi",
+                      "addr.inbounds",
+                      "store",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v5_0",
+                      "%v5_1"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%v5_0": 1,
+                      "%v5_1": 1
+                    },
+                    "cfg_edges": [
+                      "%r2"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v5_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v5_0",
+                        ",",
+                        "ptr",
+                        "%v5_1"
+                      ]
+                    ],
+                    "constants": [
+                      "40"
+                    ],
+                    "token_signature": "71e7eb88c7f3a88546fd17d5edd7def9ac8fee814203bd6560ba411f8a217d7a"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "after": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {},
+          "removed_attribute_count": 0,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "new_r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "icmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%new_v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%new_r1": 1,
+                      "%new_v0_0": 1,
+                      "%r0": 1
+                    },
+                    "cfg_edges": [
+                      "%new_r1",
+                      "%r0"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "null"
+                    ],
+                    "token_signature": "494d1e9d2c29d8eae765ab0229416c85755ef097c25ef21c0c7a2226e5e6eb19"
+                  },
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "ce118560e2e4976511b0a1632ee0dbcbcd427fd178c96de1b7b69ede415d383c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 3,
+                    "opcodes": [
+                      "addr.inbounds",
+                      "store",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%r2": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v1_0",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "2147483647",
+                        ",",
+                        "ptr",
+                        "%v1_0"
+                      ]
+                    ],
+                    "constants": [
+                      "40",
+                      "2147483647"
+                    ],
+                    "token_signature": "8eb131491086cb83265be51379c0c431d446243881eb1dfc7ba7e4f4a6dc1cff"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 3,
+                    "opcodes": [
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%a1": 2,
+                      "%v2_0": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v2_0",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v2_0"
+                      ]
+                    ],
+                    "constants": [
+                      "48"
+                    ],
+                    "token_signature": "776c682348177b73892ab3fcb0dc597784664f20921cd99ae200d74030f93ee4"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r4": 1,
+                      "%r5": 1,
+                      "%v3_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r4",
+                      "%r5"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "55ac3de316b42ee41317aa3162e007c5419603ce4701a1c2ee2a458633daa7c4"
+                  },
+                  {
+                    "name": "r4",
+                    "instruction_count": 3,
+                    "opcodes": [
+                      "addr.inbounds",
+                      "store",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v4_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%r2": 1,
+                      "%v4_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v4_0",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "-2147483648",
+                        ",",
+                        "ptr",
+                        "%v4_0"
+                      ]
+                    ],
+                    "constants": [
+                      "40"
+                    ],
+                    "token_signature": "9c71d3d3b6c8627061c342bf34f35dfc5b8d453b7d41fed4ecc860c6e217fc2c"
+                  },
+                  {
+                    "name": "r5",
+                    "instruction_count": 4,
+                    "opcodes": [
+                      "fptosi",
+                      "addr.inbounds",
+                      "store",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v5_0",
+                      "%v5_1"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%v5_0": 1,
+                      "%v5_1": 1
+                    },
+                    "cfg_edges": [
+                      "%r2"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v5_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v5_0",
+                        ",",
+                        "ptr",
+                        "%v5_1"
+                      ]
+                    ],
+                    "constants": [
+                      "40"
+                    ],
+                    "token_signature": "71e7eb88c7f3a88546fd17d5edd7def9ac8fee814203bd6560ba411f8a217d7a"
+                  },
+                  {
+                    "name": "new_r1",
+                    "instruction_count": 1,
+                    "opcodes": [
+                      "ret"
+                    ],
+                    "ssa_definitions": [],
+                    "ssa_references": {},
+                    "cfg_edges": [],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "0868b0f05f8064e4117e120534c926ac8dcedeab461977bbde1bab6e63b11de1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff_audit": {
+        "roundtrip": true,
+        "minimal": true
+      }
+    },
+    {
+      "sample_id": "f6d9f0a03a274e607fa2f8e0c22bd98c5bf67489829c079a79cb25934721fe14",
+      "project": "cjson",
+      "patch_id": "50b5ab5bfcd5778fc9ae9c6a2ec92a052237f7167b034f59180e1327e7732c2e",
+      "optimization": "O3",
+      "split": "train",
+      "metrics": {
+        "before_lines": {
+          "full": 18,
+          "lite": 18
+        },
+        "before_characters": {
+          "full": 550,
+          "lite": 502
+        },
+        "before_tokens": {
+          "full": 299,
+          "lite": 290
+        },
+        "after_lines": {
+          "full": 23,
+          "lite": 23
+        },
+        "after_characters": {
+          "full": 659,
+          "lite": 630
+        },
+        "after_tokens": {
+          "full": 365,
+          "lite": 359
+        },
+        "diff_lines": {
+          "full": 24,
+          "lite": 23
+        },
+        "diff_characters": {
+          "full": 775,
+          "lite": 653
+        },
+        "diff_tokens": {
+          "full": 397,
+          "lite": 364
+        },
+        "diff_changed_lines": {
+          "full": 7,
+          "lite": 5
+        }
+      },
+      "structural_audits": {
+        "before": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {
+            "local_unnamed_addr": 1,
+            "nocapture": 1,
+            "returned": 1,
+            "writeonly": 1
+          },
+          "removed_attribute_count": 4,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "057ee9fe02508d1348736ef7f7ca23d9d1854cff18dcb2f2eef6f1770058e14c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%r3": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "bce88c1a3f8a826af64d8988630e2e429b6ed22fd9ee367c68a6db9d7a8d3a05"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fptosi",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r3": 1
+                    },
+                    "cfg_edges": [
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [],
+                    "token_signature": "0a4d2f9baa862c5fa9f1b2e1dc1d37d5920b6b1f3512e79a52b11e5899f8d177"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 6,
+                    "opcodes": [
+                      "phi",
+                      "addr.inbounds",
+                      "store",
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0",
+                      "%v3_1",
+                      "%v3_2"
+                    ],
+                    "ssa_references": {
+                      "%a0": 2,
+                      "%a1": 2,
+                      "%r0": 1,
+                      "%r1": 1,
+                      "%r2": 1,
+                      "%v2_0": 1,
+                      "%v3_0": 1,
+                      "%v3_1": 1,
+                      "%v3_2": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [
+                      [
+                        [
+                          "2147483647",
+                          ",",
+                          "%r0"
+                        ],
+                        [
+                          "-2147483648",
+                          ",",
+                          "%r1"
+                        ],
+                        [
+                          "%v2_0",
+                          ",",
+                          "%r2"
+                        ]
+                      ]
+                    ],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v3_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v3_0",
+                        ",",
+                        "ptr",
+                        "%v3_1"
+                      ],
+                      [
+                        "%v3_2",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v3_2"
+                      ]
+                    ],
+                    "constants": [
+                      "2147483647",
+                      "40",
+                      "48"
+                    ],
+                    "token_signature": "9392a2b01f6b8fe3499887cb35c55cdbd009be79a808de420f60aeef9997f9e4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "after": {
+          "success": true,
+          "errors": [],
+          "removed_attributes": {
+            "local_unnamed_addr": 1,
+            "writeonly": 1
+          },
+          "removed_attribute_count": 2,
+          "function_count": 1,
+          "profile_version": "1.0",
+          "projection_rule_version": "1",
+          "checks": {
+            "whitelist_only": true,
+            "structure_preserved": true,
+            "idempotent": true
+          },
+          "structural_metrics": {
+            "functions": [
+              {
+                "header": [
+                  "define",
+                  "double",
+                  "@func0",
+                  "(",
+                  "ptr",
+                  "%a0",
+                  ",",
+                  "double",
+                  "%a1",
+                  ")",
+                  "{"
+                ],
+                "blocks": [
+                  {
+                    "name": "new_r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "icmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%new_v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a0": 1,
+                      "%new_r1": 1,
+                      "%new_v0_0": 1,
+                      "%r0": 1
+                    },
+                    "cfg_edges": [
+                      "%new_r1",
+                      "%r0"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "null"
+                    ],
+                    "token_signature": "494d1e9d2c29d8eae765ab0229416c85755ef097c25ef21c0c7a2226e5e6eb19"
+                  },
+                  {
+                    "name": "r0",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v0_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r1": 1,
+                      "%r3": 1,
+                      "%v0_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r1",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "057ee9fe02508d1348736ef7f7ca23d9d1854cff18dcb2f2eef6f1770058e14c"
+                  },
+                  {
+                    "name": "r1",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fcmp",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v1_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r2": 1,
+                      "%r3": 1,
+                      "%v1_0": 1
+                    },
+                    "cfg_edges": [
+                      "%r2",
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "bce88c1a3f8a826af64d8988630e2e429b6ed22fd9ee367c68a6db9d7a8d3a05"
+                  },
+                  {
+                    "name": "r2",
+                    "instruction_count": 2,
+                    "opcodes": [
+                      "fptosi",
+                      "br"
+                    ],
+                    "ssa_definitions": [
+                      "%v2_0"
+                    ],
+                    "ssa_references": {
+                      "%a1": 1,
+                      "%r3": 1
+                    },
+                    "cfg_edges": [
+                      "%r3"
+                    ],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [],
+                    "token_signature": "0a4d2f9baa862c5fa9f1b2e1dc1d37d5920b6b1f3512e79a52b11e5899f8d177"
+                  },
+                  {
+                    "name": "r3",
+                    "instruction_count": 6,
+                    "opcodes": [
+                      "phi",
+                      "addr.inbounds",
+                      "store",
+                      "addr.inbounds",
+                      "store",
+                      "ret"
+                    ],
+                    "ssa_definitions": [
+                      "%v3_0",
+                      "%v3_1",
+                      "%v3_2"
+                    ],
+                    "ssa_references": {
+                      "%a0": 2,
+                      "%a1": 2,
+                      "%r0": 1,
+                      "%r1": 1,
+                      "%r2": 1,
+                      "%v2_0": 1,
+                      "%v3_0": 1,
+                      "%v3_1": 1,
+                      "%v3_2": 1
+                    },
+                    "cfg_edges": [],
+                    "phi_inputs": [
+                      [
+                        [
+                          "2147483647",
+                          ",",
+                          "%r0"
+                        ],
+                        [
+                          "-2147483648",
+                          ",",
+                          "%r1"
+                        ],
+                        [
+                          "%v2_0",
+                          ",",
+                          "%r2"
+                        ]
+                      ]
+                    ],
+                    "calls": [],
+                    "memory_operations": [
+                      [
+                        "%v3_1",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "40",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "i32",
+                        "%v3_0",
+                        ",",
+                        "ptr",
+                        "%v3_1"
+                      ],
+                      [
+                        "%v3_2",
+                        "=",
+                        "addr.inbounds",
+                        "(",
+                        "%a0",
+                        ",",
+                        "48",
+                        ")"
+                      ],
+                      [
+                        "store",
+                        "double",
+                        "%a1",
+                        ",",
+                        "ptr",
+                        "%v3_2"
+                      ]
+                    ],
+                    "constants": [
+                      "2147483647",
+                      "40",
+                      "48"
+                    ],
+                    "token_signature": "9392a2b01f6b8fe3499887cb35c55cdbd009be79a808de420f60aeef9997f9e4"
+                  },
+                  {
+                    "name": "new_r1",
+                    "instruction_count": 1,
+                    "opcodes": [
+                      "ret"
+                    ],
+                    "ssa_definitions": [],
+                    "ssa_references": {},
+                    "cfg_edges": [],
+                    "phi_inputs": [],
+                    "calls": [],
+                    "memory_operations": [],
+                    "constants": [
+                      "0"
+                    ],
+                    "token_signature": "0868b0f05f8064e4117e120534c926ac8dcedeab461977bbde1bab6e63b11de1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "diff_audit": {
+        "roundtrip": true,
+        "minimal": true
+      }
+    }
+  ],
+  "scope": "Model projection consistency only; not LLVM semantic equivalence or native verification."
+}

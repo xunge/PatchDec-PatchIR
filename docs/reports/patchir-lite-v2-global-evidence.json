@@ -1,0 +1,243 @@
+{
+  "scope": "read-only IR/ELF object correlation; no source-derived or label-derived ASM injection",
+  "evidence": [
+    {
+      "sample_id": "8c18170de1703387fe5e0fcd0126e97a7c414ab1e4888739e0ac3349704a9954",
+      "function": "print",
+      "optimization": "O1",
+      "side": "before",
+      "ir_alias": "pir_only0",
+      "native_global": "global_hooks",
+      "reliable_object_identity": true,
+      "assembly_modified": false,
+      "elf_section": ".data",
+      "elf_symbol": {
+        "name": "global_hooks",
+        "type": "OBJECT",
+        "binding": "LOCAL",
+        "defined": true,
+        "value": 0,
+        "size": 24,
+        "section": 11
+      },
+      "native_layout": {
+        "initializer_references": [
+          {
+            "offset": 0,
+            "symbol": "malloc"
+          },
+          {
+            "offset": 8,
+            "symbol": "free"
+          },
+          {
+            "offset": 16,
+            "symbol": "realloc"
+          }
+        ],
+        "layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+        "llvm_major": 18,
+        "name": "global_hooks",
+        "size": 24
+      },
+      "initializer": {
+        "symbol": "global_hooks",
+        "size": 24,
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+        "hex": "000000000000000000000000000000000000000000000000",
+        "kind": "object_initializer",
+        "initializer_relocations": [
+          {
+            "offset": 0,
+            "kind": "64",
+            "symbol": "malloc",
+            "symbol_type": "NOTYPE",
+            "addend": 0
+          },
+          {
+            "offset": 8,
+            "kind": "64",
+            "symbol": "free",
+            "symbol_type": "NOTYPE",
+            "addend": 0
+          },
+          {
+            "offset": 16,
+            "kind": "64",
+            "symbol": "realloc",
+            "symbol_type": "NOTYPE",
+            "addend": 0
+          }
+        ]
+      },
+      "code_references": [
+        {
+          "instruction_offset": 2376,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 0
+        },
+        {
+          "instruction_offset": 2399,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 0
+        },
+        {
+          "instruction_offset": 2411,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 16
+        },
+        {
+          "instruction_offset": 2482,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 16
+        },
+        {
+          "instruction_offset": 2530,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 0
+        },
+        {
+          "instruction_offset": 2589,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 8
+        },
+        {
+          "instruction_offset": 2609,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 8
+        }
+      ],
+      "artifact_sha256": {
+        "module": "5290ff7de87967bdc819292937173d80f8f89e433d607ea202025fd86b17a2fe",
+        "elf": "4ef14b50fced71d8fead8bcd4749497f83d1c7dff1a721463d3c6abf41582137"
+      },
+      "note": "Object-file identity and initializer only; mutable global runtime values not proved. Keep pir_only alias and original ASM unchanged."
+    },
+    {
+      "sample_id": "8c18170de1703387fe5e0fcd0126e97a7c414ab1e4888739e0ac3349704a9954",
+      "function": "print",
+      "optimization": "O1",
+      "side": "after",
+      "ir_alias": "pir_only0",
+      "native_global": "global_hooks",
+      "reliable_object_identity": true,
+      "assembly_modified": false,
+      "elf_section": ".data",
+      "elf_symbol": {
+        "name": "global_hooks",
+        "type": "OBJECT",
+        "binding": "LOCAL",
+        "defined": true,
+        "value": 0,
+        "size": 24,
+        "section": 11
+      },
+      "native_layout": {
+        "initializer_references": [
+          {
+            "offset": 0,
+            "symbol": "malloc"
+          },
+          {
+            "offset": 8,
+            "symbol": "free"
+          },
+          {
+            "offset": 16,
+            "symbol": "realloc"
+          }
+        ],
+        "layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+        "llvm_major": 18,
+        "name": "global_hooks",
+        "size": 24
+      },
+      "initializer": {
+        "symbol": "global_hooks",
+        "size": 24,
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+        "hex": "000000000000000000000000000000000000000000000000",
+        "kind": "object_initializer",
+        "initializer_relocations": [
+          {
+            "offset": 0,
+            "kind": "64",
+            "symbol": "malloc",
+            "symbol_type": "NOTYPE",
+            "addend": 0
+          },
+          {
+            "offset": 8,
+            "kind": "64",
+            "symbol": "free",
+            "symbol_type": "NOTYPE",
+            "addend": 0
+          },
+          {
+            "offset": 16,
+            "kind": "64",
+            "symbol": "realloc",
+            "symbol_type": "NOTYPE",
+            "addend": 0
+          }
+        ]
+      },
+      "code_references": [
+        {
+          "instruction_offset": 2392,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 0
+        },
+        {
+          "instruction_offset": 2415,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 0
+        },
+        {
+          "instruction_offset": 2427,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 16
+        },
+        {
+          "instruction_offset": 2498,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 16
+        },
+        {
+          "instruction_offset": 2538,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 0
+        },
+        {
+          "instruction_offset": 2597,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 8
+        },
+        {
+          "instruction_offset": 2625,
+          "kind": "PC32",
+          "relocation_symbol": ".data",
+          "offset_in_object": 8
+        }
+      ],
+      "artifact_sha256": {
+        "module": "69bfb899c7251159f086348a810fa059df7540aed732abfec9ea2402aa9c7005",
+        "elf": "081dd1956984f9c75bb3658a2366f1fac3bbb84eeccabe8f515347a24eb6731c"
+      },
+      "note": "Object-file identity and initializer only; mutable global runtime values not proved. Keep pir_only alias and original ASM unchanged."
+    }
+  ]
+}

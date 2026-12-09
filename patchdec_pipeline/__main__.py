@@ -25,6 +25,8 @@ def code_digest():
     return digest([(str(p.relative_to(ROOT)),file_sha(p)) for directory in ('patchir','patchdec_pipeline','patchdec_assembly','cpp') for p in sorted((ROOT/directory).glob('*')) if p.suffix in ('.py','.cpp','.h')])
 
 def do_build(a):
+    if a.patchir_profile=='lite' and a.view!='model':
+        raise ValueError('PatchIR-Lite requires --view model; native IR is never projected')
     opt=shutil.which(a.opt)
     if not opt:raise FileNotFoundError(a.opt)
     plugin=Path(a.plugin).resolve();Toolchain(plugin,opt,a.timeout).check()
@@ -36,7 +38,7 @@ def do_build(a):
         maps.append([str(Path(old).resolve()),str(Path(new).resolve())])
     version=subprocess.check_output([opt,'--version'],text=True)
     cfg={'plugin':str(plugin),'plugin_sha256':file_sha(plugin),'opt':str(Path(opt).resolve()),'opt_version':version,
-         'code_sha256':code_digest(),'timeout':a.timeout,'raw':a.raw,'view':a.view,'max_module_mb':a.max_module_mb,
+         'code_sha256':code_digest(),'timeout':a.timeout,'raw':a.raw,'view':a.view,'patchir_profile':a.patchir_profile,'max_module_mb':a.max_module_mb,
          'unit_root':str(Path(a.unit_root).resolve()),'unit_maps':maps,
          'scratch':str(Path(a.scratch).resolve()) if a.scratch else None,
          'audit_dir':str(Path(a.audit_dir).resolve()) if a.audit_dir else None}
@@ -79,12 +81,36 @@ def main(argv=None):
     s.add_argument('--timeout',type=int,default=300);s.add_argument('--max-module-mb',type=int,default=64);s.add_argument('--scratch');s.add_argument('--audit-dir')
     s.add_argument('--unit-root',default=os.getcwd());s.add_argument('--unit-path-map',action='append',default=[])
     s.add_argument('--view',choices=('model','native'),default='model');s.add_argument('--raw',action='store_true');s.add_argument('--resume',action='store_true');s.add_argument('--retry-failed',action='store_true');s.add_argument('--limit-per-project-opt',type=int,default=0)
+    s.add_argument('--patchir-profile',choices=('full','lite'),default='full')
+    s=subs.add_parser('project-patchir',help='offline Full to Lite projection; no compiler or matching')
+    s.add_argument('--input',required=True);s.add_argument('--out',required=True)
+    s.add_argument('--jobs',type=int,default=4);s.add_argument('--batch-size',type=int,default=128)
+    s.add_argument('--work-root');s.add_argument('--resume',action='store_true')
+    s.add_argument('--progress',action=argparse.BooleanOptionalAction,default=True)
+    s=subs.add_parser('audit-profile',help='audit Lite model consistency, not native LLVM validity')
+    s.add_argument('--input',required=True);s.add_argument('--full',required=True);s.add_argument('--report')
+    s=subs.add_parser('compare-patchir',help='paired Full/Lite actual tokenizer statistics')
+    s.add_argument('--full',required=True);s.add_argument('--lite',required=True)
+    s.add_argument('--tokenizer',required=True);s.add_argument('--out',required=True)
     s=subs.add_parser('export',help='export baseline, augmented, matched cohorts, SFT');s.add_argument('--cache',required=True);s.add_argument('--out',required=True)
     s=subs.add_parser('stats');s.add_argument('--cache',required=True)
     s=subs.add_parser('audit');s.add_argument('--input',required=True);s.add_argument('--report');s.add_argument('--verify-native',action='store_true');s.add_argument('--opt',default='opt-18');s.add_argument('--timeout',type=int,default=300)
     s=subs.add_parser('tokens');s.add_argument('--input',required=True);s.add_argument('--tokenizer',required=True);s.add_argument('--report',required=True);s.add_argument('--limits',nargs='+',type=int,default=[4096,8192,16384,32768]);s.add_argument('--chat-template',action='store_true')
     a=p.parse_args(argv)
     if a.cmd=='build':do_build(a)
+    elif a.cmd=='project-patchir':
+        from .project_dataset import project_dataset
+        result=project_dataset(a.input,a.out,jobs=a.jobs,batch_size=a.batch_size,progress=a.progress,resume=a.resume,work_root=a.work_root)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+    elif a.cmd=='audit-profile':
+        from .project_dataset import audit_projected_dataset
+        result=audit_projected_dataset(a.input,a.full)
+        if a.report:write_json(a.report,result)
+        print(json.dumps(result,ensure_ascii=False,indent=2));return int(bool(result['issues']))
+    elif a.cmd=='compare-patchir':
+        from .lite_analysis import compare_profiles
+        result=compare_profiles(a.full,a.lite,a.tokenizer,a.out)
+        print(json.dumps(result['counts'],ensure_ascii=False,indent=2))
     elif a.cmd=='audit':
         from .audit import audit
         result=audit(a.input,a.verify_native,a.opt,a.timeout)
